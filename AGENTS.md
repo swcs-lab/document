@@ -50,11 +50,11 @@ lihat bagian "Status repo & git".
 - GitHub Action `.github/workflows/update-release.yml` dipicu tag `v*.*.*`
   (atau `workflow_dispatch` dengan input `tag`): generate semua dokumen di
   runner, kumpulkan `data/*/output/*.pdf` kecuali `data/template-surat/output/`
-  dengan prefix `<nama-dokumen>--`, susun catatan rilis, lalu
-  `gh release create/edit` + upload `--clobber`. `GITHUB_TOKEN` di Actions
-  **otomatis** dari GitHub (bukan secret manual; cukup `permissions:
-  contents: write`). Aset/lampiran release selalu berasal dari runner, bukan
-  dari mesin lokal.
+  dengan prefix `<nama-dokumen>--`, susun catatan rilis, lalu publish lewat
+  `uses: softprops/action-gh-release@v2` (`body_path`, `files`,
+  `overwrite_files: true`). Tidak ada secret yang perlu diisi: action itu pakai
+  `github.token` bawaan runner (cukup `permissions: contents: write`). Aset/
+  lampiran release selalu berasal dari runner, bukan dari mesin lokal.
 - Tag rilis yang ada: `v0.1.0` (rilis pertama). Rilis berikutnya sesuai semver
   (lihat `.agents/workflows/update-release.md`).
 - `.gitignore`: `.venv/`, `__pycache__/`, `*.py[cod]`, `data/*/output/`,
@@ -350,8 +350,8 @@ tidak, parser Mermaid gagal (error `got 'PS'`). Edit diagram lalu cek ulang
 sintaksnya.
 
 Aturan rilis penting (ringkas): lampiran & Release dibuat GitHub Action
-(`.github/workflows/update-release.yml`, `GITHUB_TOKEN` otomatis) setelah tag
-di-push — jangan upload dari lokal; `data/template-surat/output/` TIDAK pernah
+(`.github/workflows/update-release.yml`, `softprops/action-gh-release@v2`,
+tanpa secret) setelah tag di-push — jangan upload dari lokal; `data/template-surat/output/` TIDAK pernah
 masuk README maupun lampiran release; audit setelah pull wajib (cek penomoran
 `database.json` + revisi bila bentrok) sebelum tag; README diperbarui sebelum
 push rilis.

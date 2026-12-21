@@ -1,7 +1,8 @@
 name: update-release
 
 # Dipicu oleh tag semver yang di-push dari lokal (lihat .agents/workflows/update-release.md)
-# GITHUB_TOKEN di sini otomatis dari GitHub Actions (tidak perlu secret manual);
+# Publish release memakai softprops/action-gh-release@v2 yang default token-nya
+# github.token (token bawaan GitHub Actions, tanpa secret yang perlu diisi);
 # permissions: contents: write mengizinkan action membuat/mengubah release.
 on:
   push:
@@ -80,22 +81,13 @@ jobs:
           cat RELEASE_NOTES.md
 
       - name: Publish release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          FILES=()
-          for f in release-artifacts/*.pdf; do
-            [ -f "$f" ] && FILES+=("$f")
-          done
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release edit "$TAG" --title "$TAG" --notes-file RELEASE_NOTES.md
-            if [ ${#FILES[@]} -gt 0 ]; then
-              gh release upload "$TAG" "${FILES[@]}" --clobber
-            fi
-          elif [ ${#FILES[@]} -gt 0 ]; then
-            gh release create "$TAG" "${FILES[@]}" \
-              --title "$TAG" --notes-file RELEASE_NOTES.md --verify-tag
-          else
-            gh release create "$TAG" \
-              --title "$TAG" --notes-file RELEASE_NOTES.md --verify-tag
-          fi
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: ${{ env.TAG }}
+          body_path: RELEASE_NOTES.md
+          files: release-artifacts/*.pdf
+          fail_on_unmatched_files: false
+          overwrite_files: true
+          draft: false
+          prerelease: false

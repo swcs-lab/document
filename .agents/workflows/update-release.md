@@ -10,10 +10,10 @@ push `main` → buat & push tag `vX.Y.Z` → **GitHub Action
 `.github/workflows/update-release.yml` membangun semua dokumen dan melampirkan
 PDF ke GitHub Release** (bukan dari mesin lokal) → verifikasi release.
 
-Catatan token: Action memakai `GITHUB_TOKEN` **otomatis** yang diberikan GitHub
-ke runner (tidak perlu membuat/menyimpan secret; cukup `permissions:
-contents: write` seperti di file workflow). Lokal hanya butuh login `gh auth`
-untuk push/tag dan verifikasi.
+Catatan token: **tidak ada secret yang perlu diisi**. Publish release memakai
+`uses: softprops/action-gh-release@v2` yang token default-nya `github.token`
+(token bawaan runner GitHub Actions; cukup `permissions: contents: write` di
+workflow). Lokal hanya butuh login `gh auth` untuk push/tag dan verifikasi.
 
 ```mermaid
 flowchart TD
@@ -209,9 +209,11 @@ yang sudah ada):
    `data/template-surat/output/`, dengan nama
    `<nama-dokumen>--<nama-file>.pdf` (mis. `ad-art--ad-art.pdf`),
 4. susun catatan rilis dari commit sejak tag sebelumnya + daftar lampiran,
-5. buat/perbarui GitHub Release dan unggah artefak (`gh release create` atau
-   `gh release edit` + `gh release upload --clobber`) memakai `GITHUB_TOKEN`
-   otomatis milik Actions.
+5. publish release dengan `uses: softprops/action-gh-release@v2`
+   (`tag_name`, `name`, `body_path: RELEASE_NOTES.md`,
+   `files: release-artifacts/*.pdf`, `overwrite_files: true`) — action ini
+   membuat release baru atau memperbarui release yang sudah ada untuk tag itu,
+   memakai `github.token` bawaan tanpa input secret apa pun.
 
 Semua berkas yang menempel di Release berasal dari runner GitHub, bukan dari
 mesin lokal. Menambah jenis dokumen baru cukup taruh di `data/<nama-dokumen>/`

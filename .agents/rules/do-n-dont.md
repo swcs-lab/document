@@ -55,7 +55,8 @@ Pelanggaran aturan di bawah = perubahan belum selesai.
 - Setelah sesi selesai: commit perubahan (lihat `.agents/workflows/commit-on-finish.md`).
 - Rilis dilakukan lewat `.agents/workflows/update-release.md`: lokal hanya
   commit/pull/audit/tag semver `vX.Y.Z` + push tag; GitHub Action
-  `.github/workflows/update-release.yml` (dipicu tag, `GITHUB_TOKEN` otomatis)
+  `.github/workflows/update-release.yml` (dipicu tag; publish pakai
+  `softprops/action-gh-release@v2` + `github.token` bawaan, tanpa secret)
   yang generate dokumen dan membuat GitHub Release + lampiran PDF (kecuali
   output template-surat).
 
