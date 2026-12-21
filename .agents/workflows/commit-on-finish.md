@@ -45,10 +45,11 @@ for f in ['data/template-surat/output/001-SWCS-X-2025.pdf',
 Cek juga geometri/layout bila perubahan menyentuh kop, margin, atau header
 (render PNG via `qlmanage -t -o preview`).
 
-Kalau perubahan tadi menambah/mengubah dokumen hasil generate selain surat
-(mis. AD/ART, invoice; jumlah halaman), perbarui juga katalog di `README.md`
-(tabel output per dokumen; selalu di-update) sebelum commit. Output
-template-surat tidak dicantumkan di README.
+Kalau perubahan tadi menambah/mengubah dokumen hasil generate, perbarui juga
+katalog di `README.md` (judul "SWCS Document"; selalu di-update) sebelum
+commit. Tabel "Surat" wajib tetap ada walau belum ada surat (baris
+placeholder "Belum ada surat"); output `data/template-surat/` tidak
+dicantumkan.
 
 ## 3. Pastikan yang di-stage hanya sumber
 Yang boleh di-commit: `engine/`, `data/<dokumen>/*` **kecuali** `output/`,

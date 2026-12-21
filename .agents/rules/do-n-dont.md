@@ -34,10 +34,12 @@ Pelanggaran aturan di bawah = perubahan belum selesai.
   `format_nomor` dan tidak di-hardcode di data.
 - Setelah mengubah apa pun: jalankan generator, cek dengan pypdf, dan cek
   visual via render PNG (`qlmanage -t`) sebelum commit.
-- `README.md` adalah katalog output dokumen **selain surat** (output
-  `template-surat` tidak dimasukkan ke README) dan **selalu diperbarui** setiap
-  ada dokumen baru/berubah (nama, nomor, jumlah halaman, nama berkas). Jangan
-  taruh panduan teknis di README — itu ada di `AGENTS.md`.
+- `README.md` adalah katalog output (judul "SWCS Document") dan **selalu
+  diperbarui** setiap ada dokumen baru/berubah (nama, nomor, jumlah halaman,
+  nama berkas). **Tabel "Surat" wajib selalu ada** walau belum ada surat (isi
+  satu baris placeholder "Belum ada surat"); output `data/template-surat/`
+  tidak dicantumkan di tabel itu — hanya surat dari folder surat tersendiri.
+  Jangan taruh panduan teknis di README — itu ada di `AGENTS.md`.
 - Panduan semver: `assets/semantic-version.webp`.
 
 ### Isi & bahasa dokumen

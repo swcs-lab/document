@@ -121,8 +121,9 @@ Exit code 1 = ada bentrok → wajib revisi (3e).
 ### 3c. Cek aturan struktur pada perubahan yang masuk
 - Folder surat baru ikut penamaan `<nomor_surat>-<nama_surat>`; template surat
   di `data/template-surat/`; aset gambar di `assets/`.
-- Dokumen non-surat baru punya `output/` dan tercatat di katalog `README.md`
-  (output template-surat tidak masuk README).
+- Dokumen non-surat baru punya `output/` dan tercatat di katalog `README.md`;
+  tabel "Surat" tetap ada walau kosong (placeholder "Belum ada surat"), dan
+  output `template-surat` tidak dicantumkan di tabel itu.
 - Data surat punya `id` unik, `tanggal` ISO, dan nomor tidak di-hardcode.
 
 ### 3d. Regenerate & verifikasi ulang semua dokumen

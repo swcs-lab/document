@@ -88,8 +88,9 @@ Shell di mesin ini membungkus `find` (rtk) dan menolak `-not`/`-exec`; pakai
   sebelum build; nomor duplikat ditolak).
 - **`README.md` = katalog output** (judul "SWCS Document"): hanya berisi daftar
   dokumen yang dihasilkan (nomor, judul, halaman, berkas) dan selalu
-  diperbarui saat generate; panduan teknis tinggal di `AGENTS.md`. Output
-  `template-surat` (surat) TIDAK dimasukkan ke README.
+  diperbarui saat generate; panduan teknis tinggal di `AGENTS.md`. **Tabel
+  "Surat" wajib selalu ada** (walau kosong -> baris placeholder "Belum ada
+  surat"); output `data/template-surat/` TIDAK dicantumkan di tabel itu.
 - **Penomoran surat lewat `database.json`** — lihat bagian "Penomoran surat
   & database.json"; jangan hardcode `nomor` di data kalau tidak perlu.
 - Teks dari data user selalu di-`escape()` sebelum masuk `Paragraph`.

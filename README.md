@@ -3,6 +3,16 @@
 Katalog dokumen yang dihasilkan generator di repo ini. Diperbarui setiap kali
 dokumen baru dibuat atau di-generate ulang.
 
+## Surat
+
+Tabel ini selalu ada. Isinya output surat dari folder surat tersendiri; output
+`data/template-surat/` tidak dicantumkan. Jika belum ada surat, biarkan satu
+baris placeholder "Belum ada surat".
+
+| Nomor | Perihal | Tujuan | Halaman | Berkas |
+|-------|---------|--------|---------|--------|
+| — | Belum ada surat | — | — | — |
+
 ## Anggaran Dasar & Anggaran Rumah Tangga — `data/ad-art/`
 
 Dokumen resmi perkumpulan StudyWorkChillSleep. Output: `data/ad-art/output/`.
