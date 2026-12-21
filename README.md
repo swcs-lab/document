@@ -29,5 +29,6 @@ Dokumen resmi perkumpulan StudyWorkChillSleep. Output: `data/ad-art/output/`.
 
 ## Rilis
 
-Setiap rilis GitHub (`vX.Y.Z`) melampirkan PDF hasil generate dari semua folder
-dokumen di `data/` kecuali output `data/template-surat/`.
+Setiap rilis GitHub (`vX.Y.Z`, dibuat lokal via `gh release create`) melampirkan
+PDF hasil generate dari semua folder dokumen di `data/` kecuali output
+`data/template-surat/`.

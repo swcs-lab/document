@@ -247,21 +247,22 @@ Template (`data/ad-art/generate.py`):
 - Penutup + `signature_block` + keterangan dibungkus `KeepTogether`.
 - Gabungan: `output/ad-art.pdf`; per dokumen: `output/<slug-nomor>.pdf`.
 
-## Workflow & aturan agent (`.agents/`, `.github/`)
+## Workflow & aturan agent (`.agents/`)
 
 - `.agents/rules/do-n-dont.md` — aturan DO & DON'T membuat surat/dokumen
   (wajib dibaca sebelum mengubah engine, template, data, atau aset).
-- `.agents/workflows/update-release.md` — alur rilis: trigger "update release" /
-  "silahkan di release" / "save surat" -> commit -> pull -> analisa semver
-  (major/minor/patch dari Conventional Commits; panduan visual
-  `assets/semantic-version.webp`) -> push `main` -> push tag `vX.Y.Z`.
+- `.agents/workflows/update-release.md` — alur rilis **lokal via `gh` CLI**
+  (tanpa GitHub Action / `GITHUB_TOKEN` / secret; pakai login `gh auth` user):
+  trigger "update release" / "silahkan di release" / "save surat" -> commit ->
+  pull --rebase -> analisa semver (major/minor/patch dari Conventional Commits;
+  panduan visual `assets/semantic-version.webp`) -> perbarui README katalog ->
+  push `main` -> tag `vX.Y.Z` + push tag -> kumpulkan artefak PDF ->
+  `gh release create` (atau edit + upload --clobber).
 - `.agents/workflows/commit-on-finish.md` — commit otomatis menjelang sesi
   selesai (Conventional Commits + daftar perubahan di body); tidak push.
-- `.github/workflows/update-release.yml` — GitHub Action: tag `v*.*.*` yang
-  di-push -> validasi semver -> generate semua dokumen sebagai verifikasi ->
-  buat/perbarui GitHub Release + catatan rilis dari commit sejak tag sebelumnya.
-  Aset rilis = semua `data/*/output/*.pdf` kecuali `data/template-surat/output/`
-  (diberi prefix `<nama-dokumen>--`).
+- Aset rilis = semua `data/*/output/*.pdf` kecuali `data/template-surat/output/`
+  (diberi prefix `<nama-dokumen>--`). Tidak ada workflow GitHub Actions di repo
+  ini; `.github/` sengaja tidak ada.
 
 Alur kerja normal: ikuti `commit-on-finish.md` di akhir sesi; bila user minta
 rilis, lanjut ke `update-release.md`.
