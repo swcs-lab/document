@@ -6,10 +6,10 @@ milik user). Dijalankan ketika user menulis salah satu trigger berikut (atau
 maksud serupa): **"update release"**, **"silahkan di release"**, **"save
 surat"**, **"rilis"**, **"push rilis"**.
 
-Ringkasnya: commit → pull → **audit perubahan yang masuk (cek ulang penomoran
-surat & dokumen, revisi bila bentrok)** → tentukan versi semver dari commit →
-push `main` → buat & push tag → kumpulkan PDF (kecuali output template-surat) →
-`gh release create`.
+Ringkasnya: commit → pull → **audit perubahan yang masuk (ada/tidak commit baru
+dari remote → cek ulang penomoran/dokumen sesuai jenis perubahannya → revisi
+bila bentrok)** → tentukan versi semver dari commit → push `main` → buat & push
+tag → kumpulkan PDF (kecuali output template-surat) → `gh release create`.
 
 ```mermaid
 flowchart TD
@@ -17,11 +17,23 @@ flowchart TD
     B -- tidak --> C[Commit dulu<br/>lihat commit-on-finish.md]
     C --> D
     B -- ya --> D[git pull --rebase origin main]
-    D --> D2[Audit perubahan masuk:<br/>cek database.json, generate<br/>ulang, cek pypdf/preview]
-    D2 --> D3{Nomor/urut bentrok atau<br/>engine/template berubah?}
-    D3 -- ya --> D4["Revisi + commit fix(...)<br/>generate ulang + verifikasi"]
-    D3 -- tidak --> E{Ada perubahan<br/>sejak tag terakhir?}
-    D4 --> E
+    D --> N1{Ada commit baru<br/>dari remote?}
+    N1 -- tidak --> N2[Lanjut: generate ulang +<br/>verifikasi lokal]
+    N1 -- ya --> N3["Lihat perubahan masuk:<br/>git log/diff OLD..HEAD"]
+    N3 --> N4{Apa yang berubah?}
+    N4 -->|"data/database.json<br/>atau surat.json"| N5["Cek bentrok nomor/urut/id<br/>+ surat belum bernomor"]
+    N4 -->|"engine/ atau<br/>template-surat"| N6["Baca diff + cek do-n-dont<br/>+ generate & preview"]
+    N4 -->|"dokumen non-surat<br/>ad-art/invoice/dll"| N7["Regenerate + cek halaman<br/>+ update README katalog"]
+    N4 -->|"assets/ atau docs<br/>atau .agents/.github"| N8["Cek path aset & rujukan<br/>+ konsistensi docs/aturan"]
+    N5 --> N9{Ada bentrok atau<br/>pelanggaran aturan?}
+    N6 --> N9
+    N7 --> N9
+    N8 --> N9
+    N9 -- ya --> N10["Revisi + commit fix(...)<br/>generate ulang + verifikasi"]
+    N9 -- tidak --> N11[Generate ulang semua dokumen<br/>+ cek pypdf/preview]
+    N10 --> N11
+    N2 --> E
+    N11 --> E{Ada perubahan<br/>sejak tag terakhir?}
     E -- tidak --> Z([Lapor: tidak ada perubahan,<br/>tidak buat tag])
     E -- ya --> F[Analisa commit<br/>sejak tag terakhir]
     F --> G{Breaking change /<br/>skema tak kompatibel?}
@@ -33,12 +45,12 @@ flowchart TD
     J --> L
     K --> L
     L --> M[git push origin main]
-    M --> N[git tag -a vX.Y.Z<br/>+ git push origin vX.Y.Z]
-    N --> O[Kumpulkan artefak PDF lokal:<br/>data/*/output/*.pdf<br/>kecuali template-surat]
-    O --> P[gh release create vX.Y.Z<br/>--title --notes-file + artefak]
+    M --> Q2[git tag -a vX.Y.Z<br/>+ git push origin vX.Y.Z]
+    Q2 --> O["Kumpulkan artefak PDF lokal:<br/>data/*/output/*.pdf<br/>kecuali template-surat"]
+    O --> P["gh release create vX.Y.Z<br/>--title --notes-file + artefak"]
     P --> Q{Release muncul?}
     Q -- tidak --> R[Cek error gh / auth<br/>lapor gagal]
-    Q -- ya --> S([Lapor versi lama→baru,<br/>alasan semver, daftar perubahan,<br/>link release + daftar lampiran])
+    Q -- ya --> S(["Lapor versi lama→baru,<br/>alasan semver, daftar perubahan,<br/>link release + daftar lampiran"])
 ```
 
 ## 1. Pastikan semua perubahan sudah tercatat
@@ -61,18 +73,33 @@ git remote -v   # harus https://github.com/swcs-lab/document.git
 ```
 `gh auth status` harus login (dipakai untuk push HTTPS dan `gh release`).
 
-## 3. Audit perubahan yang masuk setelah pull (WAJIB)
+## 3. Audit setelah pull (WAJIB)
 
-Commit dari teman bisa menambah surat, dokumen, atau nomor yang bentrok dengan
-milik kita. Jangan langsung tag sebelum memeriksa ulang.
-
+### 3a. Apakah ada commit baru dari remote?
 ```bash
 git log --oneline "$OLD"..HEAD
 git diff --stat "$OLD"..HEAD
-git diff "$OLD"..HEAD -- data/database.json data/template-surat/ engine/
+```
+- **Tidak ada commit baru** (`"$OLD"..HEAD` kosong): tidak ada yang perlu
+  direvisi dari sisi orang lain — tetap jalankan generate ulang + verifikasi
+  lokal (3d) supaya yakin repo tetap sehat, lalu langsung ke langkah 4.
+- **Ada commit baru**: catat daftar file yang berubah (`git diff --name-only
+  "$OLD"..HEAD`) lalu audit sesuai jenis file di 3b. Rinciannya:
+
+| File/folder yang berubah | Yang dicek | Revisi bila |
+|--------------------------|-------------|--------------|
+| `data/database.json`, `data/template-surat/surat.json` | penomoran: duplikat nomor/id/urut, surat di data belum punya entri, format nomor sesuai `kode_surat`/bulan/tahun | bentrok urut/nomor → 3e |
+| `engine/`, `data/template-surat/generate.py`, `data/*/generate.py` | baca diff, cek `.agents/rules/do-n-dont.md`, generate + pypdf, preview kop/cover bila menyentuh layout | API/data tidak kompatibel atau melanggar aturan → 3e; catat dampak semver |
+| dokumen non-surat (`data/ad-art/`, dst.) | regenerate, cek jumlah halaman/teks, perbarui katalog `README.md` (bukan surat), pastikan folder benar | katalog/berkas tidak konsisten → 3e |
+| `assets/`, `data/*/config.json` | file yang dirujuk ada & path relatif benar (`../../assets/...`), raster PNG bila SVG baru | rujukan putus → 3e |
+| `AGENTS.md`, `README.md`, `.agents/`, `.github/` | konsistensi aturan/docs dengan isi repo; README tetap katalog non-surat tanpa template-surat | aturan bertentangan → 3e |
+
+Perintah cepat melihat commit dan file:
+```bash
+git log --oneline --stat "$OLD"..HEAD
 ```
 
-### 3a. Cek ulang penomoran surat
+### 3b. Cek ulang penomoran surat (selalu, walau tidak ada commit baru)
 ```bash
 .venv/bin/python - <<'PY'
 import collections, json, sys
@@ -89,9 +116,16 @@ print("terdaftar di data tapi belum di database:", missing)
 sys.exit(1 if dup_nomor or dup_id or dup_urut else 0)
 PY
 ```
-Exit code 1 = ada bentrok → wajib revisi (bagian 3d).
+Exit code 1 = ada bentrok → wajib revisi (3e).
 
-### 3b. Regenerate & verifikasi ulang semua dokumen
+### 3c. Cek aturan struktur pada perubahan yang masuk
+- Folder surat baru ikut penamaan `<nomor_surat>-<nama_surat>`; template surat
+  di `data/template-surat/`; aset gambar di `assets/`.
+- Dokumen non-surat baru punya `output/` dan tercatat di katalog `README.md`
+  (output template-surat tidak masuk README).
+- Data surat punya `id` unik, `tanggal` ISO, dan nomor tidak di-hardcode.
+
+### 3d. Regenerate & verifikasi ulang semua dokumen
 ```bash
 .venv/bin/python data/template-surat/generate.py
 .venv/bin/python data/ad-art/generate.py
@@ -99,14 +133,7 @@ Exit code 1 = ada bentrok → wajib revisi (bagian 3d).
 Cek jumlah halaman/teks dengan pypdf dan render preview bila kop, margin,
 header, cover, atau aset berubah (lihat `AGENTS.md` bagian verifikasi).
 
-### 3c. Cek aturan struktur pada perubahan yang masuk
-- Folder surat baru ikut penamaan `nomor_surat-nama_surat`; template surat di
-  `data/template-surat/`; aset gambar di `assets/`.
-- Dokumen non-surat baru punya `output/` dan tercatat di katalog `README.md`
-  (output template-surat tidak masuk README).
-- Data surat punya `id` unik, `tanggal` ISO, dan nomor tidak di-hardcode.
-
-### 3d. Kalau ada yang bentrok/salah — REVISI dulu sebelum push/tag
+### 3e. Kalau ada yang bentrok/salah — REVISI dulu sebelum push/tag
 - **Nomor bentrok** (mis. teman push surat dengan nomor/urut yang sama):
   pertahankan nomor yang sudah ter-push lebih dulu; surat yang belum terbit
   diberi urut berikutnya yang bebas — ubah `urut`, `nomor`, `berkas` di
@@ -118,6 +145,8 @@ header, cover, atau aset berubah (lihat `AGENTS.md` bagian verifikasi).
   menghapus riwayat nomor yang sudah terbit.
 - **Perubahan engine/template dari teman**: baca diff-nya, pastikan masih
   sesuai `.agents/rules/do-n-dont.md`; kalau melanggar, revisi.
+- **README/docs**: perbarui bila perubahan masuk menambah/mengubah katalog atau
+  membuat aturan lama tidak berlaku.
 - Commit revisi dengan tipe yang jelas, mis.
   `fix(template-surat): urut ulang nomor setelah pull` atau `fix(engine): ...`;
   lalu generate + verifikasi lagi. Revisi ini ikut dihitung dalam analisa semver
