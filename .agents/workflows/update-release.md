@@ -19,7 +19,7 @@ flowchart TD
     B -- ya --> D[git pull --rebase origin main]
     D --> D2[Audit perubahan masuk:<br/>cek database.json, generate<br/>ulang, cek pypdf/preview]
     D2 --> D3{Nomor/urut bentrok atau<br/>engine/template berubah?}
-    D3 -- ya --> D4[Revisi + commit fix(...)<br/>generate ulang + verifikasi]
+    D3 -- ya --> D4["Revisi + commit fix(...)<br/>generate ulang + verifikasi"]
     D3 -- tidak --> E{Ada perubahan<br/>sejak tag terakhir?}
     D4 --> E
     E -- tidak --> Z([Lapor: tidak ada perubahan,<br/>tidak buat tag])
