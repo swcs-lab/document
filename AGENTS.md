@@ -19,7 +19,7 @@ assets/                     # SEMUA aset gambar (logo, dll) disimpan di sini
   logo.png                  # hasil raster di atas tile gelap; dipakai config
   semantic-version.webp     # panduan visual major/minor/patch (referensi rilis)
 data/
-  database.json           # register nomor surat lintas template (di luar folder dokumen)
+  database.json             # register nomor surat lintas template (di luar folder dokumen)
   template-surat/           # template surat (folder template, TANPA prefix nomor)
     generate.py             # template + validasi + penomoran otomatis surat, import engine
     config.json             # identitas kop surat (nama/alamat/kontak/kota/logo/kode_surat)
@@ -31,9 +31,59 @@ data/
     ad-art.json             # { "items": [ AD, ART ] }
     output/                 # hasil generate (git-ignored)
 preview/                    # PNG hasil render untuk cek visual (git-ignored)
+.agents/
+  rules/do-n-dont.md        # aturan DO & DON'T pembuatan surat/dokumen (wajib)
+  workflows/update-release.md    # alur rilis lokal via gh CLI (ada mermaid)
+  workflows/commit-on-finish.md  # commit otomatis di akhir sesi (ada mermaid)
+.gitignore                  # .venv/, __pycache__/, data/*/output/, preview/, dll
 README.md                   # katalog output dokumen (judul "SWCS Document"), selalu di-update
 requirements.txt            # reportlab, pypdf
 ```
+
+Tidak ada `.github/` (tanpa GitHub Actions); lihat bagian "Status repo & git".
+
+## Status repo & git
+
+- Remote: `origin` = `https://github.com/swcs-lab/document.git`, branch `main`.
+- Push/pull memakai login `gh auth` user (HTTPS); tidak ada `GITHUB_TOKEN`/secret.
+- Belum ada tag rilis: rilis pertama sesuai semver = `v0.1.0` (lihat
+  `.agents/workflows/update-release.md`).
+- `.gitignore`: `.venv/`, `__pycache__/`, `*.py[cod]`, `data/*/output/`,
+  `preview/`, `.DS_Store`. Yang TIDAK di-ignore: `assets/`, `data/database.json`,
+  `data/*/config.json`, `data/*/*.json`, `data/*/generate.py`.
+- Commit di akhir sesi mengikuti `.agents/workflows/commit-on-finish.md`
+  (tidak push). Pull + push + tag + release hanya lewat
+  `.agents/workflows/update-release.md`.
+
+## Checklist anti-lupa (cek sebelum menutup pekerjaan)
+
+- [ ] Dokumen baru/surat baru ikut aturan folder di `data/` (template surat:
+      `template-surat`; surat konkret: `<nomor_surat>-<nama_surat>`; non-surat:
+      namanya sendiri) dan `generate.py`-nya meng-import `engine`.
+- [ ] Kode umum masuk `engine/` (bukan di `generate.py` dokumen); API baru
+      engine diekspor di `engine/__init__.py`.
+- [ ] Aset gambar di `assets/` (path relatif terhadap `config.json`; SVG
+      di-raster dulu ke PNG); semua rujukan config menunjuk file yang ada.
+- [ ] Data di JSON: `id` unik, `tanggal` ISO, tanpa `nomor` hardcode; nomor surat
+      lewat `data/database.json` (bukan di dalam folder template).
+- [ ] `data/database.json` tidak diedit manual untuk menaikkan nomor; generate
+      ulang idempoten; nomor bentrok ditolak; riwayat entri tidak dihapus.
+- [ ] Semua teks user di-`escape()`; validasi `ValueError` pesan jelas; nama
+      berkas unik (`ensure_unique`).
+- [ ] Layout: kop hanya halaman 1; halaman lanjutan ber-header ringkas + nomor
+      halaman; cover AD/ART polos (`cover_first=True`, tanpa kop/nomor halaman);
+      blok tanda tangan (`signature_block`), penutup, tembusan `KeepTogether`.
+- [ ] `README.md` ("SWCS Document") diperbarui: tabel "Surat" SELALU ada (baris
+      placeholder "Belum ada surat" bila kosong; tidak memuat output
+      `template-surat`), katalog dokumen non-surat selalu akurat (nomor,
+      halaman, berkas), tanpa panduan teknis.
+- [ ] Dokumen/aturan lain yang terdampak ikut diperbarui: `AGENTS.md`,
+      `.agents/rules/do-n-dont.md`, `.agents/workflows/*.md`, `README.md`.
+- [ ] Verifikasi dijalankan: generate semua template, cek halaman/teks pypdf,
+      render preview (`qlmanage -t`) bila kop/cover/layout/aset berubah.
+- [ ] Commit Conventional Commits dengan body daftar perubahan; working tree
+      bersih (lihat commit-on-finish). Push/tag/release hanya saat diminta lewat
+      update-release (termasuk audit setelah pull).
 
 ## Menjalankan
 
@@ -90,7 +140,10 @@ Shell di mesin ini membungkus `find` (rtk) dan menolak `-not`/`-exec`; pakai
   dokumen yang dihasilkan (nomor, judul, halaman, berkas) dan selalu
   diperbarui saat generate; panduan teknis tinggal di `AGENTS.md`. **Tabel
   "Surat" wajib selalu ada** (walau kosong -> baris placeholder "Belum ada
-  surat"); output `data/template-surat/` TIDAK dicantumkan di tabel itu.
+  surat"); isinya hanya surat dari folder surat konkret
+  (`data/<nomor_surat>-<nama_surat>/`), output `data/template-surat/` TIDAK
+  dicantumkan di tabel itu. Dokumen non-surat (mis. AD/ART) punya bagian tabel
+  sendiri.
 - **Penomoran surat lewat `database.json`** — lihat bagian "Penomoran surat
   & database.json"; jangan hardcode `nomor` di data kalau tidak perlu.
 - Teks dari data user selalu di-`escape()` sebelum masuk `Paragraph`.
@@ -99,7 +152,9 @@ Shell di mesin ini membungkus `find` (rtk) dan menolak `-not`/`-exec`; pakai
 ## API engine (`from engine import ...`)
 
 - `load_config(path)` -> dict config; wajib `nama` & `alamat`; `logo` relatif
-  di-resolve terhadap folder config.
+  di-resolve terhadap folder config (bukan cwd). `kode_surat` wajib untuk
+  template surat (dipakai `format_nomor`); `kota` dipakai surat sebagai default
+  tempat; `slogan` dipakai cover AD/ART.
 - `make_styles()` -> dict style: `body` (justify 11pt/16), `plain` (kiri),
   `right`, `sig`, `sig_bold`, `small` (9pt).
 - `build_pdf(dest, cfg, flowables, headline="", header_right="", title="", cover_first=False)` ->
@@ -139,7 +194,13 @@ Shell di mesin ini membungkus `find` (rtk) dan menolak `-not`/`-exec`; pakai
    `generate(cfg_path, data_path, out_dir)` yang me-build tiap item lewat
    `build_pdf(...)` lalu `merge_pdfs(...)`, dan `main(argv=None)` yang memakai
    `parse_args` + `try/except (ValueError, OSError)` lalu exit 1.
-3. Jangan mengubah `engine/` kecuali memang perlu untuk semua dokumen; kalau
+3. Tambahkan baris dokumen baru di `README.md` (katalog; judul dokumen, nomor,
+   halaman, berkas), atau lengkapi tabel "Surat" bila dokumennya surat dari
+   folder surat konkret (output `template-surat` tidak dicantumkan).
+4. Ikuti `.agents/rules/do-n-dont.md`; aset gambar ke `assets/`; output di
+   `output/` (git-ignored). Artefak rilis otomatis mengambil
+   `data/*/output/*.pdf` kecuali `template-surat`.
+5. Jangan mengubah `engine/` kecuali memang perlu untuk semua dokumen; kalau
    perlu API baru di engine, update `engine/__init__.py` dan dokumen ini.
 
 ## Data surat (`data/template-surat/surat.json`)
@@ -245,7 +306,6 @@ Template (`data/ad-art/generate.py`):
   otomatis berurutan lintas bab; ayat `(1)`, `(2)`, ... dinomori otomatis per
   pasal dengan hanging indent selebar label (`stringWidth`).
 - Heading bab/pasal memakai `keepWithNext=1` agar tidak yatim di dasar halaman.
-- Halaman lanjutan: header kiri `cfg.nama`, kanan `<Judul> — <nomor>`.
 - Penutup + `signature_block` + keterangan dibungkus `KeepTogether`.
 - Gabungan: `output/ad-art.pdf`; per dokumen: `output/<slug-nomor>.pdf`.
 
@@ -271,6 +331,17 @@ Template (`data/ad-art/generate.py`):
 
 Alur kerja normal: ikuti `commit-on-finish.md` di akhir sesi; bila user minta
 rilis, lanjut ke `update-release.md`.
+
+Catatan diagram Mermaid di file workflow: label node/edge yang berisi tanda
+kurung `()`, titik dua, atau karakter khusus WAJIB dibungkus tanda kutip, mis.
+`D4["Revisi + commit fix(...)"]` dan `N4 -->|"data/database.json"| N5`; kalau
+tidak, parser Mermaid gagal (error `got 'PS'`). Edit diagram lalu cek ulang
+sintaksnya.
+
+Aturan rilis penting (ringkas): tanpa GitHub Actions; `data/template-surat/output/`
+TIDAK pernah masuk README maupun lampiran release; audit setelah pull wajib
+(cek penomoran `database.json` + revisi bila bentrok) sebelum tag; README
+diperbarui sebelum push rilis.
 
 ## Verifikasi (tidak ada file test otomatis)
 
