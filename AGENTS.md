@@ -17,6 +17,7 @@ engine/                     # kode inti, TIDAK spesifik satu jenis dokumen
 assets/                     # SEMUA aset gambar (logo, dll) disimpan di sini
   logo.svg                  # sumber SVG (simbol reversed StudyWorkChillSleep)
   logo.png                  # hasil raster di atas tile gelap; dipakai config
+  semantic-version.webp     # panduan visual major/minor/patch (referensi rilis)
 data/
   database.json           # register nomor surat lintas template (di luar folder dokumen)
   template-surat/           # template surat (folder template, TANPA prefix nomor)
@@ -30,7 +31,7 @@ data/
     ad-art.json             # { "items": [ AD, ART ] }
     output/                 # hasil generate (git-ignored)
 preview/                    # PNG hasil render untuk cek visual (git-ignored)
-README.md
+README.md                   # katalog output dokumen (judul "SWCS Document"), selalu di-update
 requirements.txt            # reportlab, pypdf
 ```
 
@@ -85,6 +86,9 @@ Shell di mesin ini membungkus `find` (rtk) dan menolak `-not`/`-exec`; pakai
   `Path(__file__).resolve().parent`, jadi aman dijalankan dari cwd mana pun.
 - Jangan menimpa berkas hasil: nama berkas output unik (pakai `ensure_unique`
   sebelum build; nomor duplikat ditolak).
+- **`README.md` = katalog output** (judul "SWCS Document"): hanya berisi daftar
+  surat/dokumen yang dihasilkan (nomor, perihal/tujuan, halaman, berkas) dan
+  selalu diperbarui saat generate; panduan teknis tinggal di `AGENTS.md`.
 - **Penomoran surat lewat `database.json`** — lihat bagian "Penomoran surat
   & database.json"; jangan hardcode `nomor` di data kalau tidak perlu.
 - Teks dari data user selalu di-`escape()` sebelum masuk `Paragraph`.
@@ -249,8 +253,8 @@ Template (`data/ad-art/generate.py`):
   (wajib dibaca sebelum mengubah engine, template, data, atau aset).
 - `.agents/workflows/update-release.md` — alur rilis: trigger "update release" /
   "silahkan di release" / "save surat" -> commit -> pull -> analisa semver
-  (major/minor/patch dari Conventional Commits) -> push `main` -> push tag
-  `vX.Y.Z`.
+  (major/minor/patch dari Conventional Commits; panduan visual
+  `assets/semantic-version.webp`) -> push `main` -> push tag `vX.Y.Z`.
 - `.agents/workflows/commit-on-finish.md` — commit otomatis menjelang sesi
   selesai (Conventional Commits + daftar perubahan di body); tidak push.
 - `.github/workflows/update-release.yml` — GitHub Action: tag `v*.*.*` yang

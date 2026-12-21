@@ -57,6 +57,10 @@ git log --oneline ${PREV:+"$PREV.."}HEAD
 
 Aturan analisa (Conventional Commits + dampak ke data/engine):
 
+Panduan visual semver: `assets/semantic-version.webp` (Major = breaking
+change/rebrand/feature set baru; Minor = perubahan non-breaking yang berarti,
+fitur/komponen baru; Patch = perbaikan kecil/edit elemen yang sudah ada).
+
 | Perubahan | Versi |
 |-----------|-------|
 | Breaking: ada `!` / `BREAKING CHANGE:` di commit; skema `config.json`/`*.json` jadi tidak kompatibel (field wajib baru, rename/hapus field); folder template dipindah/di-rename; format nomor surat berubah sehingga database lama tidak cocok; API `engine` dihapus/di-ubah tak kompatibel | **MAJOR** `vX+1.0.0` |
@@ -69,6 +73,11 @@ Aturan analisa (Conventional Commits + dampak ke data/engine):
 - Belum ada tag sama sekali → rilis pertama `v0.1.0` (atau `v1.0.0` bila sudah
   dianggap stabil; sebutkan alasannya di laporan).
 - Tidak ada perubahan sejak tag terakhir → jangan buat tag, lapor saja.
+
+### Sebelum push: perbarui katalog README
+Kalau release ini menambah/mengubah dokumen hasil generate (surat baru, AD/ART
+berubah, halaman berubah), perbarui `README.md` (katalog output) dan commit
+dulu sebelum push.
 
 ## 4. Push branch lalu tag
 ```bash

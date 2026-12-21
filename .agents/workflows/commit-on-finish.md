@@ -45,6 +45,10 @@ for f in ['data/template-surat/output/001-SWCS-X-2025.pdf',
 Cek juga geometri/layout bila perubahan menyentuh kop, margin, atau header
 (render PNG via `qlmanage -t -o preview`).
 
+Kalau perubahan tadi menambah/mengubah dokumen hasil generate (mis. surat
+baru, nomor surat, jumlah halaman), perbarui juga katalog di `README.md`
+(tabel output per dokumen; selalu di-update) sebelum commit.
+
 ## 3. Pastikan yang di-stage hanya sumber
 Yang boleh di-commit: `engine/`, `data/<dokumen>/*` **kecuali** `output/`,
 `assets/`, `.agents/`, `.github/`, `AGENTS.md`, `README.md`, `.gitignore`,

@@ -34,6 +34,10 @@ Pelanggaran aturan di bawah = perubahan belum selesai.
   `format_nomor` dan tidak di-hardcode di data.
 - Setelah mengubah apa pun: jalankan generator, cek dengan pypdf, dan cek
   visual via render PNG (`qlmanage -t`) sebelum commit.
+- `README.md` adalah katalog output dan **selalu diperbarui** setiap ada surat
+  atau dokumen baru/berubah (nomor, perihal, tujuan, jumlah halaman, nama
+  berkas). Jangan taruh panduan teknis di README — itu ada di `AGENTS.md`.
+- Panduan semver: `assets/semantic-version.webp`.
 
 ### Isi & bahasa dokumen
 - Isi surat/dokumen berbahasa Indonesia baku, kalimat lengkap, tanpa singkatan
