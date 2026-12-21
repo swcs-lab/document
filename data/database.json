@@ -1,0 +1,34 @@
+{
+  "surat": [
+    {
+      "id": "undangan-rapat-koordinasi-2025-10",
+      "nomor": "001/SWCS/X/2025",
+      "urut": 1,
+      "tahun": 2025,
+      "tanggal": "2025-10-12",
+      "hal": "Undangan Rapat Koordinasi",
+      "tujuan": "Bapak Andi Pratama",
+      "berkas": "001-SWCS-X-2025.pdf"
+    },
+    {
+      "id": "permohonan-data-dukung-2025-10",
+      "nomor": "002/SWCS/X/2025",
+      "urut": 2,
+      "tahun": 2025,
+      "tanggal": "2025-10-15",
+      "hal": "Permohonan Data Dukung",
+      "tujuan": "Ibu Siti Rahayu",
+      "berkas": "002-SWCS-X-2025.pdf"
+    },
+    {
+      "id": "laporan-hasil-kegiatan-2025-10",
+      "nomor": "003/SWCS/X/2025",
+      "urut": 3,
+      "tahun": 2025,
+      "tanggal": "2025-10-20",
+      "hal": "Penyampaian Laporan Hasil Kegiatan",
+      "tujuan": "Bapak Hendra Wijaya",
+      "berkas": "003-SWCS-X-2025.pdf"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "nama": "SWCS",
+  "alamat": "Jl. Contoh Alamat No. 123, Kel. Contoh, Kec. Contoh, Kota 12345",
+  "kontak": "Telp. (021) 1234567 | Email: info@swcs.id | www.swcs.id",
+  "kota": "Jakarta",
+  "logo": "../../assets/logo.png",
+  "kode_surat": "SWCS"
+}

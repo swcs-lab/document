@@ -1,0 +1,511 @@
+{
+  "items": [
+    {
+      "jenis": "ANGGARAN DASAR",
+      "nomor": "001/AD-SWCS/I/2026",
+      "tahun": "2026",
+      "mukadimah": [
+        "Bahwa StudyWorkChillSleep bermula dari satu ruang obrolan suara di Discord yang tidak pernah ditutup, tempat sekelompok teman belajar, bekerja, bersantai, dan beristirahat bersama.",
+        "Bahwa nama StudyWorkChillSleep melekat karena memang itulah ritme yang dijalani setiap hari: belajar lebih dulu, bekerja setelahnya, bersantai menunggu, lalu tidur.",
+        "Bahwa kami tidak memiliki seragam dan tidak mengenal jadwal yang mengikat; kami tidak menjual layanan, melainkan menjaga ruang agar siapa pun yang datang merasa disambut.",
+        "Bahwa untuk menjaga ruang, merapikan kegiatan, dan memastikan ritme tersebut berjalan dari satu generasi anggota ke generasi berikutnya, perlu disusun Anggaran Dasar sebagai pedoman bersama."
+      ],
+      "bab": [
+        {
+          "judul": "NAMA, BENTUK, DAN TEMPAT KEDUDUKAN",
+          "pasal": [
+            {
+              "judul": "Nama",
+              "ayat": [
+                "Perkumpulan ini bernama StudyWorkChillSleep, selanjutnya disebut Perkumpulan.",
+                "Perkumpulan juga dikenal dengan sebutan StudyWorkChillSleep Foundation dan singkatan SWCS."
+              ]
+            },
+            {
+              "judul": "Bentuk",
+              "ayat": [
+                "Perkumpulan berbentuk yayasan komunitas (community foundation) yang bersifat kekeluargaan, sukarela, dan nirlaba.",
+                "Perkumpulan tidak menjual layanan dan tidak menjadikan kegiatan anggotanya sebagai objek transaksi komersial."
+              ]
+            },
+            {
+              "judul": "Tempat Kedudukan",
+              "ayat": [
+                "Kegiatan Perkumpulan berlangsung di ruang obrolan suara (voice chat) Discord Perkumpulan dan di kanal daring resmi milik Perkumpulan.",
+                "Alamat resmi Perkumpulan untuk surat-menyurat adalah surel halo@studyworkchillsleep.web.id dan laman studyworkchillsleep.web.id.",
+                "Perkumpulan dapat menyelenggarakan kegiatan di tempat lain atas kesepakatan anggota."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "ASAS, NILAI, DAN LAMBANG",
+          "pasal": [
+            {
+              "judul": "Asas",
+              "ayat": [
+                "Perkumpulan berasaskan kekeluargaan, kesukarelaan, kesetaraan, keterbukaan, dan kegunaan bersama."
+              ]
+            },
+            {
+              "judul": "Nilai",
+              "ayat": [
+                "Hangat: setiap orang diterima tanpa syarat, tanpa perlu menyesuaikan diri dengan seragam atau jadwal tertentu.",
+                "Akrab: hubungan antaranggota dibangun dari kebiasaan saling menemani, bukan dari jabatan.",
+                "Sederhana: ruang dan kegiatan dijalankan secukupnya, tanpa kerumitan yang tidak perlu.",
+                "Tenang: ketenangan menjadi ukuran, termasuk menghormati anggota yang sedang beristirahat."
+              ]
+            },
+            {
+              "judul": "Lambang",
+              "ayat": [
+                "Lambang Perkumpulan adalah tanda 2×2 kursi: tiga kotak putih untuk hal yang terstruktur dan satu lingkaran oranye untuk perhentian.",
+                "Empat kursi itu menggambarkan satu ruang untuk empat fase: Study, Work, Chill, dan Sleep."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "TUJUAN",
+          "pasal": [
+            {
+              "judul": "Tujuan",
+              "ayat": [
+                "Menyediakan satu ruang daring yang dapat dipakai bersama untuk belajar, bekerja, bersantai, dan beristirahat.",
+                "Memfasilitasi sesi belajar bersama, ruang kerja terbuka, panggilan santai, dan tidur yang tersambung.",
+                "Mengembangkan proyek sumber terbuka yang dikerjakan bersama dan bermanfaat bagi umum.",
+                "Menjaga ritme empat fase agar berjalan longgar, hangat, dan berkelanjutan.",
+                "Memastikan siapa pun yang datang merasa disambut tanpa tes, tanpa biaya, dan tanpa kartu anggota."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "KEANGGOTAAN",
+          "pasal": [
+            {
+              "judul": "Anggota",
+              "ayat": [
+                "Anggota Perkumpulan adalah semua orang yang pernah ikut sekurang-kurangnya satu panggilan Perkumpulan.",
+                "Keanggotaan tidak memerlukan pendaftaran, tidak ada kartu anggota, tidak ada tes, dan tidak ada biaya.",
+                "Cukup datang; datang hanya untuk mendengarkan pun diperbolehkan."
+              ]
+            },
+            {
+              "judul": "Berakhirnya Keanggotaan",
+              "ayat": [
+                "Keanggotaan berakhir apabila anggota menyatakan diri keluar.",
+                "Keanggotaan dapat berakhir apabila anggota secara nyata merusak ruang, misalnya merendahkan orang lain, mengganggu ketenangan, atau menyebarkan percakapan tanpa izin, berdasarkan kesepakatan anggota."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "HAK DAN KEWAJIBAN ANGGOTA",
+          "pasal": [
+            {
+              "judul": "Hak Anggota",
+              "ayat": [
+                "Mengikuti semua kegiatan dan ruang yang diadakan Perkumpulan.",
+                "Menyampaikan pendapat, usulan, dan keberatan dalam musyawarah anggota.",
+                "Menggunakan, mempelajari, dan berkontribusi pada proyek sumber terbuka Perkumpulan.",
+                "Mendapat perlakuan yang hangat, akrab, sederhana, dan tenang."
+              ]
+            },
+            {
+              "judul": "Kewajiban Anggota",
+              "ayat": [
+                "Menjaga suasana ruang agar tetap hangat dan aman bagi semua anggota.",
+                "Menghormati fase dan ritme anggota lain, termasuk anggota yang sedang beristirahat.",
+                "Tidak merekam atau menyebarkan percakapan anggota tanpa izin.",
+                "Tidak memakai ruang Perkumpulan untuk promosi atau transaksi yang bersifat komersial."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "PERAN DAN KEPEMIMPINAN",
+          "pasal": [
+            {
+              "judul": "Peran",
+              "ayat": [
+                "Peran di Perkumpulan tumbuh dari kebiasaan, bukan dari susunan pengurus yang kaku.",
+                "Peran yang dikenal adalah Pembuka Room, Penjaga Ritme, dan Anggota."
+              ]
+            },
+            {
+              "judul": "Pembuka Room dan Penjaga Ritme",
+              "ayat": [
+                "Pembuka Room memulai panggilan setiap hari: sesi belajar, jam kerja, atau sekadar menemani.",
+                "Penjaga Ritme mengatur jadwal sesi dan mengingatkan kapan waktunya berhenti dan tidur."
+              ]
+            },
+            {
+              "judul": "Sifat Peran",
+              "ayat": [
+                "Peran dijalankan secara sukarela, tanpa upah, dan dapat berganti sewaktu-waktu mengikuti kebiasaan anggota.",
+                "Keputusan bersama tetap diambil melalui musyawarah anggota; peran tidak menciptakan kekuasaan di atas anggota lain."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "KEGIATAN",
+          "pasal": [
+            {
+              "judul": "Empat Fase Kegiatan",
+              "ayat": [
+                "Sesi Belajar: satu ruangan suara untuk menelaah materi, berdiskusi, dan menyiapkan ujian secara santai tetapi terarah.",
+                "Ruang Kerja Terbuka: anggota membuka proyeknya, bertukar umpan balik, dan menyelesaikan pekerjaan dengan panggilan tetap tersambung.",
+                "Panggilan Santai: percakapan tanpa tujuan, bermain, atau menemani anggota sampai lelah datang.",
+                "Tidur Tersambung: panggilan tetap terhubung sampai pagi bagi anggota yang memilih tidur bersama."
+              ]
+            },
+            {
+              "judul": "Ritme Kegiatan",
+              "ayat": [
+                "Kegiatan mengikuti empat fase: terstruktur saat belajar dan bekerja, longgar saat santai dan beristirahat.",
+                "Kegiatan lain dapat diadakan sepanjang disepakati anggota dan tidak bertentangan dengan Anggaran Dasar ini."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "PROYEK SUMBER TERBUKA",
+          "pasal": [
+            {
+              "judul": "Proyek Bersama",
+              "ayat": [
+                "Perkumpulan mengerjakan proyek bersama yang sebagian besar merupakan alat yang dipakai anggota sehari-hari.",
+                "Proyek dirilis sebagai sumber terbuka melalui organisasi GitHub swcs-lab."
+              ]
+            },
+            {
+              "judul": "Lisensi dan Kontribusi",
+              "ayat": [
+                "Setiap proyek mencantumkan lisensi terbuka, antara lain GPL-3.0, MIT, atau Apache-2.0, sesuai kesepakatan kontributornya.",
+                "Kontribusi terbuka bagi anggota maupun umum; karya tetap menjadi milik pembuatnya dengan lisensi yang dipilih."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "MUSYAWARAH DAN PENGAMBILAN KEPUTUSAN",
+          "pasal": [
+            {
+              "judul": "Musyawarah Anggota",
+              "ayat": [
+                "Musyawarah anggota merupakan forum pengambilan keputusan tertinggi Perkumpulan.",
+                "Musyawarah diadakan sekurang-kurangnya sekali dalam setahun apabila diperlukan, atau sewaktu-waktu atas usulan anggota."
+              ]
+            },
+            {
+              "judul": "Cara Mengambil Keputusan",
+              "ayat": [
+                "Keputusan diupayakan melalui musyawarah mufakat.",
+                "Apabila mufakat tidak tercapai, keputusan diambil melalui suara terbanyak anggota yang hadir.",
+                "Musyawarah dapat berlangsung secara daring di ruang suara Perkumpulan; undangan disampaikan melalui Discord, surel, atau laman resmi."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "KEUANGAN DAN ASET",
+          "pasal": [
+            {
+              "judul": "Keuangan",
+              "ayat": [
+                "Perkumpulan tidak memungut iuran wajib dan tidak menarik biaya keanggotaan.",
+                "Biaya operasional Perkumpulan, apabila diperlukan, dipenuhi dari dukungan sukarela anggota dan pihak lain yang tidak mengikat."
+              ]
+            },
+            {
+              "judul": "Aset Perkumpulan",
+              "ayat": [
+                "Nama, lambang, laman, kanal surel, dan repositori proyek merupakan aset Perkumpulan yang diurus untuk kepentingan bersama.",
+                "Aset Perkumpulan tidak dimiliki secara pribadi oleh anggota mana pun dan pengurusnya ditetapkan melalui musyawarah.",
+                "Pengelolaan keuangan dan aset dilakukan secara terbuka dan dapat dipertanggungjawabkan dalam musyawarah."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "PERUBAHAN ANGGARAN DASAR",
+          "pasal": [
+            {
+              "judul": "Perubahan",
+              "ayat": [
+                "Perubahan atas Anggaran Dasar ini hanya dapat dilakukan melalui musyawarah anggota.",
+                "Usulan perubahan disampaikan kepada anggota melalui kanal resmi sebelum musyawarah."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "PEMBUBARAN",
+          "pasal": [
+            {
+              "judul": "Pembubaran",
+              "ayat": [
+                "Pembubaran Perkumpulan diputuskan melalui musyawarah anggota.",
+                "Setelah dibubarkan, aset Perkumpulan diselesaikan secara terbuka dan tidak boleh dipakai untuk kegiatan yang bertentangan dengan nilai Perkumpulan.",
+                "Proyek sumber terbuka Perkumpulan tetap tersedia dan dapat dilanjutkan umum sesuai lisensinya masing-masing."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "KETENTUAN PENUTUP",
+          "pasal": [
+            {
+              "judul": "Ketentuan Penutup",
+              "ayat": [
+                "Hal-hal yang belum diatur dalam Anggaran Dasar ini diatur dalam Anggaran Rumah Tangga.",
+                "Anggaran Dasar ini berlaku sejak ditetapkan oleh musyawarah anggota."
+              ]
+            }
+          ]
+        }
+      ],
+      "penutup": [
+        "Demikian Anggaran Dasar ini dibuat dan disepakati oleh anggota StudyWorkChillSleep untuk dijadikan pedoman bersama dalam menjaga ruang, merapikan kegiatan, dan memastikan ritme empat fase tetap berjalan."
+      ],
+      "ttd": {
+        "pengantar": "Disepakati melalui Musyawarah Anggota",
+        "jabatan": "StudyWorkChillSleep Foundation",
+        "nama": "",
+        "keterangan": "Tahun 2026"
+      }
+    },
+    {
+      "jenis": "ANGGARAN RUMAH TANGGA",
+      "nomor": "002/ART-SWCS/I/2026",
+      "tahun": "2026",
+      "mukadimah": [
+        "Bahwa Anggaran Rumah Tangga ini merupakan peraturan pelaksana dari Anggaran Dasar StudyWorkChillSleep.",
+        "Bahwa dengan semangat sederhana dan tanpa mengikat, Anggaran Rumah Tangga ini mengatur hal-hal praktis: keanggotaan, peran, kegiatan empat fase, proyek sumber terbuka, musyawarah, keuangan, serta perubahan dan pembubaran."
+      ],
+      "bab": [
+        {
+          "judul": "KEANGGOTAAN",
+          "pasal": [
+            {
+              "judul": "Cara Bergabung",
+              "ayat": [
+                "Seseorang menjadi anggota dengan cara ikut sekurang-kurangnya satu panggilan pada ruang suara Perkumpulan.",
+                "Tidak diperlukan pendaftaran, kartu anggota, tes, biaya, atau persyaratan keahlian apa pun.",
+                "Anggota dapat terlibat sejauh yang diinginkan, tanpa kewajiban hadir secara rutin."
+              ]
+            },
+            {
+              "judul": "Keluarnya Anggota",
+              "ayat": [
+                "Anggota yang ingin keluar cukup menyampaikannya di ruang Perkumpulan atau melalui kanal resmi; tidak ada tata cara khusus yang memberatkan.",
+                "Anggota yang nyata-nyata mengganggu ketenangan ruang dapat ditegur terlebih dahulu, dan apabila berlanjut dapat diminta menjauh dari panggilan berdasarkan kesepakatan anggota."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "PERAN DAN TUGAS",
+          "pasal": [
+            {
+              "judul": "Pembuka Room",
+              "ayat": [
+                "Memulai panggilan suara harian, baik untuk sesi belajar, jam kerja, maupun sekadar menemani.",
+                "Memastikan ruang tetap hidup tanpa memaksa anggota hadir atau berbicara."
+              ]
+            },
+            {
+              "judul": "Penjaga Ritme",
+              "ayat": [
+                "Mengatur jadwal sesi dan mengingatkan anggota menuju fase berikutnya, termasuk kapan waktunya berhenti dan tidur.",
+                "Menjaga agar empat fase tetap berjalan seimbang dan tidak menjadi beban bagi anggota."
+              ]
+            },
+            {
+              "judul": "Anggota",
+              "ayat": [
+                "Semua yang pernah ikut sekurang-kurangnya satu panggilan.",
+                "Anggota berperan sesuai kemampuan dan keinginannya, termasuk ikut menjaga ritme apabila terbiasa melakukannya."
+              ]
+            },
+            {
+              "judul": "Pergantian Peran",
+              "ayat": [
+                "Peran tumbuh dari kebiasaan, sehingga dapat dijalankan siapa saja yang memang melakukannya secara wajar.",
+                "Peran tidak bersifat struktural, tidak bergaji, dan tidak menimbulkan kedudukan istimewa; peran dapat disepakati bersama dalam musyawarah."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "KEGIATAN",
+          "pasal": [
+            {
+              "judul": "Sesi Belajar",
+              "ayat": [
+                "Satu ruangan suara dipakai untuk menelaah bahan, mencatat, dan tanya jawab secara santai tetapi terarah.",
+                "Anggota boleh datang hanya untuk mendengarkan, atau belajar sambil mengerjakan hal lain."
+              ]
+            },
+            {
+              "judul": "Ruang Kerja Terbuka",
+              "ayat": [
+                "Anggota membuka proyeknya, bertukar umpan balik, dan menyelesaikan pekerjaannya dengan panggilan tetap tersambung.",
+                "Lingkup pekerjaan mencakup tugas kuliah hingga proyek pribadi; tidak ada kewajiban mengumumkan hasil."
+              ]
+            },
+            {
+              "judul": "Panggilan Santai",
+              "ayat": [
+                "Sudut remeh ruang: bercerita tanpa tujuan, bermain, atau menemani anggota yang sedang begadang.",
+                "Panggilan santai tidak memiliki agenda dan tidak perlu dipersiapkan."
+              ]
+            },
+            {
+              "judul": "Tidur Tersambung",
+              "ayat": [
+                "Panggilan dapat tetap terhubung sampai pagi bagi anggota yang memilih tidur bersama.",
+                "Tidak ada kewajiban berbicara atau menyalakan kamera; anggota yang sedang tidur tidak diganggu."
+              ]
+            },
+            {
+              "judul": "Jadwal dan Agenda",
+              "ayat": [
+                "Jadwal kegiatan tidak mengikat dan mengikuti ritme empat fase.",
+                "Agenda kegiatan yang direncanakan diumumkan melalui kanal resmi Perkumpulan."
+              ]
+            },
+            {
+              "judul": "Etika Kegiatan",
+              "ayat": [
+                "Percakapan anggota tidak direkam dan tidak disebarkan tanpa izin anggota yang terlibat.",
+                "Anggota menghormati anggota yang sedang beristirahat dan tidak merendahkan anggota lain."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "PROYEK SUMBER TERBUKA",
+          "pasal": [
+            {
+              "judul": "Tempat dan Sifat Proyek",
+              "ayat": [
+                "Proyek Perkumpulan dikerjakan bersama dan dirilis sebagai sumber terbuka di organisasi GitHub swcs-lab.",
+                "Proyek umumnya berupa alat yang dipakai anggota sehari-hari, dari alat bantu panggilan hingga alat tulis dan sarana belajar."
+              ]
+            },
+            {
+              "judul": "Lisensi",
+              "ayat": [
+                "Setiap repositori mencantumkan lisensi terbuka, antara lain GPL-3.0, MIT, atau Apache-2.0.",
+                "Kontributor diakui sesuai praktik proyek yang bersangkutan dan tetap memegang hak cipta atas karyanya."
+              ]
+            },
+            {
+              "judul": "Kontribusi",
+              "ayat": [
+                "Kontribusi terbuka bagi anggota maupun umum melalui mekanisme yang lazim di GitHub.",
+                "Usulan proyek baru dapat disampaikan dalam musyawarah atau melalui kanal resmi Perkumpulan."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "MUSYAWARAH",
+          "pasal": [
+            {
+              "judul": "Pengadaan Musyawarah",
+              "ayat": [
+                "Musyawarah anggota diadakan sekurang-kurangnya sekali dalam setahun apabila diperlukan.",
+                "Musyawarah sewaktu-waktu dapat diusulkan oleh anggota melalui kanal resmi."
+              ]
+            },
+            {
+              "judul": "Undangan",
+              "ayat": [
+                "Undangan musyawarah disampaikan melalui kanal resmi Perkumpulan.",
+                "Untuk musyawarah yang membahas perubahan Anggaran Dasar atau Anggaran Rumah Tangga dan pembubaran, undangan disampaikan sekurang-kurangnya tujuh hari sebelumnya."
+              ]
+            },
+            {
+              "judul": "Keputusan dan Catatan",
+              "ayat": [
+                "Keputusan diupayakan secara mufakat; apabila tidak tercapai, diambil melalui suara terbanyak anggota yang hadir.",
+                "Hasil musyawarah dicatat secara ringkas dan diumumkan melalui kanal resmi Perkumpulan."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "KEUANGAN DAN ASET",
+          "pasal": [
+            {
+              "judul": "Sumber Biaya",
+              "ayat": [
+                "Perkumpulan tidak memungut iuran wajib dan tidak menarik biaya keanggotaan.",
+                "Dukungan sukarela dari anggota atau pihak lain dapat diterima untuk kebutuhan operasional, seperti nama domain, laman, dan sarana pendukung proyek, tanpa syarat yang mengubah tujuan Perkumpulan."
+              ]
+            },
+            {
+              "judul": "Pencatatan dan Pelaporan",
+              "ayat": [
+                "Pemasukan dan pengeluaran Perkumpulan dicatat secara sederhana dan terbuka.",
+                "Catatan keuangan disampaikan dalam musyawarah anggota."
+              ]
+            },
+            {
+              "judul": "Pengelolaan Aset Daring",
+              "ayat": [
+                "Nama domain, laman, kanal surel, organisasi GitHub, dan aset daring lain dipegang untuk kepentingan Perkumpulan, bukan untuk kepentingan pribadi.",
+                "Pengelola aset daring ditetapkan melalui musyawarah dan dapat berganti apabila diperlukan."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "PERUBAHAN ANGGARAN RUMAH TANGGA DAN PEMBUBARAN",
+          "pasal": [
+            {
+              "judul": "Perubahan",
+              "ayat": [
+                "Perubahan Anggaran Rumah Tangga dilakukan melalui musyawarah anggota, dengan undangan yang disampaikan sekurang-kurangnya tujuh hari sebelumnya.",
+                "Usulan perubahan dapat disampaikan anggota melalui kanal resmi."
+              ]
+            },
+            {
+              "judul": "Pembubaran",
+              "ayat": [
+                "Pembubaran Perkumpulan mengikuti ketentuan Anggaran Dasar dan diputuskan melalui musyawarah anggota.",
+                "Setelah dibubarkan, nama dan lambang Perkumpulan tidak dipakai untuk kegiatan yang bertentangan dengan nilai Perkumpulan, sedangkan proyek sumber terbuka tetap tersedia sesuai lisensinya."
+              ]
+            }
+          ]
+        },
+        {
+          "judul": "KETENTUAN PENUTUP",
+          "pasal": [
+            {
+              "judul": "Ketentuan Penutup",
+              "ayat": [
+                "Hal-hal yang belum diatur dalam Anggaran Dasar diatur dalam Anggaran Rumah Tangga ini.",
+                "Apabila terdapat perbedaan penafsiran, ketentuan Anggaran Dasar yang berlaku.",
+                "Anggaran Rumah Tangga ini berlaku sejak ditetapkan oleh musyawarah anggota."
+              ]
+            }
+          ]
+        }
+      ],
+      "penutup": [
+        "Demikian Anggaran Rumah Tangga ini dibuat dan disepakati oleh anggota StudyWorkChillSleep sebagai pedoman praktis dalam menjalankan Anggaran Dasar."
+      ],
+      "ttd": {
+        "pengantar": "Disepakati melalui Musyawarah Anggota",
+        "jabatan": "StudyWorkChillSleep Foundation",
+        "nama": "",
+        "keterangan": "Tahun 2026"
+      }
+    }
+  ]
+}

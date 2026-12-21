@@ -1,0 +1,80 @@
+[
+  {
+    "id": "undangan-rapat-koordinasi-2025-10",
+    "tanggal": "2025-10-12",
+    "lampiran": "-",
+    "hal": "Undangan Rapat Koordinasi",
+    "tujuan": {
+      "nama": "Bapak Andi Pratama",
+      "jabatan": "Kepala Divisi Operasional",
+      "instansi": "PT Mitra Sejahtera",
+      "alamat": "Jl. Merdeka No. 45, Jakarta Pusat"
+    },
+    "isi": [
+      "Sehubungan dengan pelaksanaan program kerja triwulan IV tahun 2025, kami bermaksud mengundang Bapak untuk menghadiri rapat koordinasi yang akan dilaksanakan pada hari Senin, 20 Oktober 2025 pukul 09.00 WIB bertempat di Ruang Rapat Utama kantor kami.",
+      "Rapat tersebut membahas evaluasi capaian program, penyusunan rencana kerja tahun berikutnya, serta pembagian tugas lintas divisi. Kami sangat mengharapkan kehadiran Bapak untuk memberikan masukan dan arahan.",
+      "Sebagai bahan pertimbangan, susunan acara dan dokumen pendukung akan kami kirimkan melalui surat elektronik paling lambat tiga hari sebelum pelaksanaan."
+    ],
+    "penutup": "Demikian surat undangan ini kami sampaikan. Atas perhatian dan kerja sama Bapak, kami ucapkan terima kasih.",
+    "ttd": {
+      "jabatan": "Direktur",
+      "nama": "Rina Kartika",
+      "nip": "NIP. 19850101 201001 2 001"
+    },
+    "tembusan": [
+      "Arsip"
+    ]
+  },
+  {
+    "id": "permohonan-data-dukung-2025-10",
+    "tanggal": "2025-10-15",
+    "lampiran": "1 (satu) berkas",
+    "hal": "Permohonan Data Dukung",
+    "tempat": "Jakarta",
+    "tujuan": {
+      "nama": "Ibu Siti Rahayu",
+      "jabatan": "Manajer Keuangan",
+      "instansi": "PT Mitra Sejahtera"
+    },
+    "isi": [
+      "Dalam rangka penyusunan laporan tahunan 2025, kami memohon kesediaan Ibu untuk mengirimkan data dukung laporan keuangan periode Januari sampai dengan September 2025.",
+      "Data tersebut kami perlukan sebagai bahan verifikasi dan rekonsiliasi sebelum batas waktu pelaporan pada tanggal 30 November 2025. Mohon data dikirimkan dalam format berkas elektronik ke alamat surel resmi kami."
+    ],
+    "penutup": "Atas perhatian dan bantuan Ibu, kami sampaikan terima kasih.",
+    "ttd": {
+      "jabatan": "Direktur",
+      "nama": "Rina Kartika",
+      "nip": "NIP. 19850101 201001 2 001"
+    }
+  },
+  {
+    "id": "laporan-hasil-kegiatan-2025-10",
+    "tanggal": "2025-10-20",
+    "lampiran": "2 (dua) berkas",
+    "hal": "Penyampaian Laporan Hasil Kegiatan",
+    "tujuan": {
+      "nama": "Bapak Hendra Wijaya",
+      "jabatan": "Kepala Bagian Umum",
+      "instansi": "Pemerintah Kota Contoh",
+      "alamat": "Jl. Pemerintahan No. 1, Kota Contoh"
+    },
+    "isi": [
+      "Bersama surat ini kami sampaikan laporan hasil kegiatan pelatihan dan pendampingan pengelolaan dokumen yang telah dilaksanakan pada tanggal 1 sampai dengan 5 Oktober 2025 di Kota Contoh.",
+      "Kegiatan tersebut diikuti oleh 40 peserta dari berbagai unit kerja dan menghadirkan narasumber dari kalangan akademisi serta praktisi administrasi perkantoran. Berdasarkan evaluasi akhir, seluruh peserta memperoleh nilai di atas ambang batas kelulusan yang ditetapkan.",
+      "Dalam pelaksanaan kegiatan terdapat beberapa hal yang perlu menjadi perhatian bersama. Pertama, sebagian peserta memerlukan pendampingan tambahan terkait penyusunan arsip elektronik. Kedua, ketersediaan perangkat pendukung di beberapa unit kerja masih terbatas sehingga menghambat proses praktik.",
+      "Menindaklanjuti temuan tersebut, kami merekomendasikan pelaksanaan pelatihan lanjutan pada triwulan I tahun 2026 serta pengadaan perangkat pendukung secara bertahap. Rincian anggaran dan jadwal kegiatan terlampir dalam laporan ini.",
+      "Kami berharap laporan ini dapat menjadi bahan evaluasi dan masukan bagi penyusunan program kerja berikutnya. Kami membuka kesempatan untuk melakukan pembahasan lebih lanjut apabila diperlukan penjelasan atas rincian yang disampaikan.",
+      "Seluruh dokumen pendukung, daftar hadir peserta, serta dokumentasi kegiatan tersimpan dalam berkas terpisah dan dapat diakses melalui koordinasi dengan tim kami."
+    ],
+    "penutup": "Demikian laporan ini kami sampaikan. Atas perhatian Bapak, kami ucapkan terima kasih.",
+    "ttd": {
+      "jabatan": "Direktur",
+      "nama": "Rina Kartika",
+      "nip": "NIP. 19850101 201001 2 001"
+    },
+    "tembusan": [
+      "Arsip",
+      "Kepala Divisi Operasional"
+    ]
+  }
+]

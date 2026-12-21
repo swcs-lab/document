@@ -1,0 +1,16 @@
+# environment / venv
+.venv/
+
+# python
+__pycache__/
+*.py[cod]
+
+# hasil generate (dibuat ulang oleh generate.py)
+data/*/output/
+preview/
+
+# os / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
