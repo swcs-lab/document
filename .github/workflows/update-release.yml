@@ -40,6 +40,21 @@ jobs:
           python3 data/template-surat/generate.py
           python3 data/ad-art/generate.py
 
+      - name: Collect release artifacts
+        run: |
+          # Semua output dokumen ikut release, KECUALI output template-surat
+          mkdir -p release-artifacts
+          for dir in data/*/; do
+            name=$(basename "$dir")
+            [ "$name" = "template-surat" ] && continue
+            [ -d "$dir/output" ] || continue
+            for f in "$dir"/output/*.pdf; do
+              [ -f "$f" ] || continue
+              cp "$f" "release-artifacts/${name}--$(basename "$f")"
+            done
+          done
+          ls -la release-artifacts
+
       - name: Build release notes
         run: |
           PREV=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || echo "")
@@ -59,8 +74,19 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          ARTIFACTS=()
+          for f in release-artifacts/*; do
+            [ -f "$f" ] && ARTIFACTS+=("$f")
+          done
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --title "$TAG" --notes-file RELEASE_NOTES.md
+            if [ ${#ARTIFACTS[@]} -gt 0 ]; then
+              gh release upload "$TAG" "${ARTIFACTS[@]}" --clobber
+            fi
+          elif [ ${#ARTIFACTS[@]} -gt 0 ]; then
+            gh release create "$TAG" "${ARTIFACTS[@]}" \
+              --title "$TAG" --notes-file RELEASE_NOTES.md --verify-tag
           else
-            gh release create "$TAG" --title "$TAG" --notes-file RELEASE_NOTES.md --verify-tag
+            gh release create "$TAG" \
+              --title "$TAG" --notes-file RELEASE_NOTES.md --verify-tag
           fi

@@ -256,6 +256,8 @@ Template (`data/ad-art/generate.py`):
 - `.github/workflows/update-release.yml` — GitHub Action: tag `v*.*.*` yang
   di-push -> validasi semver -> generate semua dokumen sebagai verifikasi ->
   buat/perbarui GitHub Release + catatan rilis dari commit sejak tag sebelumnya.
+  Aset rilis = semua `data/*/output/*.pdf` kecuali `data/template-surat/output/`
+  (diberi prefix `<nama-dokumen>--`).
 
 Alur kerja normal: ikuti `commit-on-finish.md` di akhir sesi; bila user minta
 rilis, lanjut ke `update-release.md`.

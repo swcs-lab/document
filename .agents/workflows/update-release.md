@@ -83,8 +83,17 @@ sebelum `main` ter-push.
 ## 5. GitHub Action membuat Release
 Tag `v*.*.*` yang di-push memicu `.github/workflows/update-release.yml`:
 validasi semver → install `requirements.txt` → generate semua dokumen sebagai
-verifikasi → susun catatan rilis dari commit sejak tag sebelumnya → buat
-(atau perbarui) GitHub Release.
+verifikasi → **kumpulkan artefak rilis** → susun catatan rilis dari commit
+sejak tag sebelumnya → buat (atau perbarui) GitHub Release.
+
+Artefak yang dilampirkan ke Release (`gh release create ... <files>`): semua
+PDF hasil generate dari seluruh folder dokumen di `data/` **kecuali**
+`data/template-surat/output/` (output template surat tidak pernah diunggah —
+hanya dipakai verifikasi). Nama berkas di release diberi prefix folder supaya
+unik: `<nama-dokumen>--<nama-file>.pdf`, mis. `ad-art--ad-art.pdf`. Kalau
+release sudah ada, aset diunggah ulang dengan `--clobber`. Untuk menambah
+jenis dokumen baru, cukup taruh di `data/<nama-dokumen>/` dengan `output/` —
+otomatis ikut terunggah (kecuali folder bernama `template-surat`).
 
 Pantau:
 ```bash
