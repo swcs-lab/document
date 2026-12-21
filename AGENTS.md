@@ -255,8 +255,11 @@ Template (`data/ad-art/generate.py`):
 - `.agents/workflows/update-release.md` — alur rilis **lokal via `gh` CLI**
   (tanpa GitHub Action / `GITHUB_TOKEN` / secret; pakai login `gh auth` user):
   trigger "update release" / "silahkan di release" / "save surat" -> commit ->
-  pull --rebase -> analisa semver (major/minor/patch dari Conventional Commits;
-  panduan visual `assets/semantic-version.webp`) -> perbarui README katalog ->
+  pull --rebase -> **audit perubahan yang masuk: cek ulang penomoran
+  (database.json: duplikat nomor/id/urut), generate + verifikasi ulang, revisi +
+  commit fix bila bentrok** -> analisa semver (major/minor/patch dari
+  Conventional Commits; panduan visual `assets/semantic-version.webp`) ->
+  perbarui README katalog ->
   push `main` -> tag `vX.Y.Z` + push tag -> kumpulkan artefak PDF ->
   `gh release create` (atau edit + upload --clobber).
 - `.agents/workflows/commit-on-finish.md` — commit otomatis menjelang sesi

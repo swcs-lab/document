@@ -6,9 +6,10 @@ milik user). Dijalankan ketika user menulis salah satu trigger berikut (atau
 maksud serupa): **"update release"**, **"silahkan di release"**, **"save
 surat"**, **"rilis"**, **"push rilis"**.
 
-Ringkasnya: commit → pull → tentukan versi semver dari commit → push `main` →
-buat & push tag → kumpulkan PDF (kecuali output template-surat) → `gh release
-create`.
+Ringkasnya: commit → pull → **audit perubahan yang masuk (cek ulang penomoran
+surat & dokumen, revisi bila bentrok)** → tentukan versi semver dari commit →
+push `main` → buat & push tag → kumpulkan PDF (kecuali output template-surat) →
+`gh release create`.
 
 ```mermaid
 flowchart TD
@@ -16,7 +17,11 @@ flowchart TD
     B -- tidak --> C[Commit dulu<br/>lihat commit-on-finish.md]
     C --> D
     B -- ya --> D[git pull --rebase origin main]
-    D --> E{Ada perubahan<br/>sejak tag terakhir?}
+    D --> D2[Audit perubahan masuk:<br/>cek database.json, generate<br/>ulang, cek pypdf/preview]
+    D2 --> D3{Nomor/urut bentrok atau<br/>engine/template berubah?}
+    D3 -- ya --> D4[Revisi + commit fix(...)<br/>generate ulang + verifikasi]
+    D3 -- tidak --> E{Ada perubahan<br/>sejak tag terakhir?}
+    D4 --> E
     E -- tidak --> Z([Lapor: tidak ada perubahan,<br/>tidak buat tag])
     E -- ya --> F[Analisa commit<br/>sejak tag terakhir]
     F --> G{Breaking change /<br/>skema tak kompatibel?}
@@ -45,7 +50,9 @@ Kalau masih ada perubahan belum di-commit → jalankan
 tree kotor.
 
 ## 2. Sinkronkan dengan remote
+Catat posisi HEAD dulu supaya perubahan yang masuk bisa diaudit:
 ```bash
+OLD=$(git rev-parse --short HEAD)
 git pull --rebase origin main
 ```
 Selesaikan konflik bila ada (jangan `--force`). Pastikan remote `origin` ada:
@@ -54,7 +61,70 @@ git remote -v   # harus https://github.com/swcs-lab/document.git
 ```
 `gh auth status` harus login (dipakai untuk push HTTPS dan `gh release`).
 
-## 3. Tentukan versi (Semantic Versioning)
+## 3. Audit perubahan yang masuk setelah pull (WAJIB)
+
+Commit dari teman bisa menambah surat, dokumen, atau nomor yang bentrok dengan
+milik kita. Jangan langsung tag sebelum memeriksa ulang.
+
+```bash
+git log --oneline "$OLD"..HEAD
+git diff --stat "$OLD"..HEAD
+git diff "$OLD"..HEAD -- data/database.json data/template-surat/ engine/
+```
+
+### 3a. Cek ulang penomoran surat
+```bash
+.venv/bin/python - <<'PY'
+import collections, json, sys
+db = json.load(open("data/database.json"))["surat"]
+letters = {l["id"] for l in json.load(open("data/template-surat/surat.json"))}
+dup_nomor = [n for n, c in collections.Counter(e["nomor"] for e in db).items() if c > 1]
+dup_id = [i for i, c in collections.Counter(e["id"] for e in db).items() if c > 1]
+dup_urut = [k for k, c in collections.Counter((e["tahun"], e["urut"]) for e in db).items() if c > 1]
+missing = sorted(letters - {e["id"] for e in db})
+print("duplikat nomor:", dup_nomor)
+print("duplikat id:", dup_id)
+print("duplikat urut/tahun:", dup_urut)
+print("terdaftar di data tapi belum di database:", missing)
+sys.exit(1 if dup_nomor or dup_id or dup_urut else 0)
+PY
+```
+Exit code 1 = ada bentrok → wajib revisi (bagian 3d).
+
+### 3b. Regenerate & verifikasi ulang semua dokumen
+```bash
+.venv/bin/python data/template-surat/generate.py
+.venv/bin/python data/ad-art/generate.py
+```
+Cek jumlah halaman/teks dengan pypdf dan render preview bila kop, margin,
+header, cover, atau aset berubah (lihat `AGENTS.md` bagian verifikasi).
+
+### 3c. Cek aturan struktur pada perubahan yang masuk
+- Folder surat baru ikut penamaan `nomor_surat-nama_surat`; template surat di
+  `data/template-surat/`; aset gambar di `assets/`.
+- Dokumen non-surat baru punya `output/` dan tercatat di katalog `README.md`
+  (output template-surat tidak masuk README).
+- Data surat punya `id` unik, `tanggal` ISO, dan nomor tidak di-hardcode.
+
+### 3d. Kalau ada yang bentrok/salah — REVISI dulu sebelum push/tag
+- **Nomor bentrok** (mis. teman push surat dengan nomor/urut yang sama):
+  pertahankan nomor yang sudah ter-push lebih dulu; surat yang belum terbit
+  diberi urut berikutnya yang bebas — ubah `urut`, `nomor`, `berkas` di
+  `data/database.json` untuk `id` tersebut, lalu jalankan
+  `data/template-surat/generate.py` agar PDF-nya ikut benar.
+- **Konflik `database.json`/`surat.json`**: gabungkan entri dari kedua sisi
+  (`id` tidak boleh hilang dari database milik teman), lalu perbaiki urutan
+  dengan aturan di atas. Jangan pakai nomor milik surat lain dan jangan
+  menghapus riwayat nomor yang sudah terbit.
+- **Perubahan engine/template dari teman**: baca diff-nya, pastikan masih
+  sesuai `.agents/rules/do-n-dont.md`; kalau melanggar, revisi.
+- Commit revisi dengan tipe yang jelas, mis.
+  `fix(template-surat): urut ulang nomor setelah pull` atau `fix(engine): ...`;
+  lalu generate + verifikasi lagi. Revisi ini ikut dihitung dalam analisa semver
+  (minimal patch; naik bila ada feat/breaking dari commit yang masuk) dan
+  dicatat di laporan rilis.
+
+## 4. Tentukan versi (Semantic Versioning)
 Ambil tag terakhir dan commit sejak tag itu:
 ```bash
 PREV=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
@@ -78,9 +148,10 @@ fitur/komponen baru; Patch = perbaikan kecil/edit elemen yang sudah ada).
   dianggap stabil; sebutkan alasannya di laporan).
 - Tidak ada perubahan sejak tag terakhir → jangan buat tag, lapor saja.
 
-## 4. Perbarui katalog README, push branch, lalu tag
-Kalau release ini menambah/mengubah dokumen hasil generate (surat baru, AD/ART
-berubah, halaman berubah), perbarui `README.md` (katalog output) dan commit dulu.
+## 5. Perbarui katalog README, push branch, lalu tag
+Kalau release ini menambah/mengubah dokumen hasil generate selain surat (AD/ART
+berubah, halaman berubah), perbarui `README.md` (katalog output; output
+template-surat tidak dicantumkan) dan commit dulu.
 
 ```bash
 git push origin main
@@ -91,7 +162,7 @@ git push origin "$TAG"
 Jangan menimpa tag yang sudah ada (`git tag -f` dilarang) dan jangan push tag
 sebelum `main` ter-push.
 
-## 5. Kumpulkan artefak rilis (lokal)
+## 6. Kumpulkan artefak rilis (lokal)
 Semua PDF hasil generate ikut dilampirkan **kecuali** output
 `data/template-surat/` (hanya untuk verifikasi, tidak pernah diunggah). Nama
 berkas diberi prefix folder supaya unik: `<nama-dokumen>--<nama-file>.pdf`.
@@ -114,7 +185,7 @@ lampiran sesuai commit terbaru. Untuk menambah jenis dokumen baru, cukup taruh
 di `data/<nama-dokumen>/` dengan `output/` — otomatis ikut terkumpul (kecuali
 folder bernama `template-surat`).
 
-## 6. Buat GitHub Release dengan `gh`
+## 7. Buat GitHub Release dengan `gh`
 Catatan rilis dari commit sejak tag sebelumnya:
 
 ```bash
@@ -156,7 +227,7 @@ fi
 rm -rf "$ART_DIR" "$RELEASE_NOTES"
 ```
 
-## 7. Verifikasi & laporan
+## 8. Verifikasi & laporan
 ```bash
 gh release view "$TAG"
 ```
@@ -164,6 +235,7 @@ Kalau gagal: tampilkan error, perbaiki, lalu buat tag patch baru — jangan
 menghapus/memindahkan tag yang sudah ter-push.
 
 Laporan ke user harus memuat: versi lama → versi baru, alasan pemilihan level
-semver (major/minor/patch) berdasarkan commit, daftar perubahan ringkas, tag
-yang dibuat, link release GitHub, dan daftar berkas yang dilampirkan.
+semver (major/minor/patch) berdasarkan commit, daftar perubahan ringkas
+(termasuk perubahan yang masuk dari pull dan revisi yang dilakukan), tag yang
+dibuat, link release GitHub, dan daftar berkas yang dilampirkan.
 Sebutkan juga bila ada langkah yang dilewati/gagal.
