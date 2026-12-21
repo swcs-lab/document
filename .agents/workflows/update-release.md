@@ -1,15 +1,19 @@
 # Workflow: update-release
 
-Alur membuat rilis baru di GitHub **langsung dari lokal** memakai `gh` CLI
-(tanpa GitHub Action, tanpa `GITHUB_TOKEN`/secret — cukup login `gh auth login`
-milik user). Dijalankan ketika user menulis salah satu trigger berikut (atau
-maksud serupa): **"update release"**, **"silahkan di release"**, **"save
-surat"**, **"rilis"**, **"push rilis"**.
+Alur membuat rilis baru di GitHub. Dijalankan ketika user menulis salah satu
+trigger berikut (atau maksud serupa): **"update release"**, **"silahkan di
+release"**, **"save surat"**, **"rilis"**, **"push rilis"**.
 
-Ringkasnya: commit → pull → **audit perubahan yang masuk (ada/tidak commit baru
-dari remote → cek ulang penomoran/dokumen sesuai jenis perubahannya → revisi
-bila bentrok)** → tentukan versi semver dari commit → push `main` → buat & push
-tag → kumpulkan PDF (kecuali output template-surat) → `gh release create`.
+Ringkasnya: commit → pull → **audit perubahan yang masuk (cek ulang penomoran
+surat & dokumen, revisi bila bentrok)** → tentukan versi semver dari commit →
+push `main` → buat & push tag `vX.Y.Z` → **GitHub Action
+`.github/workflows/update-release.yml` membangun semua dokumen dan melampirkan
+PDF ke GitHub Release** (bukan dari mesin lokal) → verifikasi release.
+
+Catatan token: Action memakai `GITHUB_TOKEN` **otomatis** yang diberikan GitHub
+ke runner (tidak perlu membuat/menyimpan secret; cukup `permissions:
+contents: write` seperti di file workflow). Lokal hanya butuh login `gh auth`
+untuk push/tag dan verifikasi.
 
 ```mermaid
 flowchart TD
@@ -45,11 +49,11 @@ flowchart TD
     J --> L
     K --> L
     L --> M[git push origin main]
-    M --> Q2[git tag -a vX.Y.Z<br/>+ git push origin vX.Y.Z]
-    Q2 --> O["Kumpulkan artefak PDF lokal:<br/>data/*/output/*.pdf<br/>kecuali template-surat"]
-    O --> P["gh release create vX.Y.Z<br/>--title --notes-file + artefak"]
-    P --> Q{Release muncul?}
-    Q -- tidak --> R[Cek error gh / auth<br/>lapor gagal]
+    M --> Q2["git tag -a vX.Y.Z<br/>+ git push origin vX.Y.Z"]
+    Q2 --> AC[GitHub Action update-release.yml:<br/>generate dokumen + kumpulkan PDF<br/>kecuali template-surat]
+    AC --> AC2[Action buat/perbarui<br/>GitHub Release + lampiran PDF]
+    AC2 --> Q{Release & lampiran<br/>muncul?}
+    Q -- tidak --> R[Cek log run:<br/>gh run list/view + lapor gagal]
     Q -- ya --> S(["Lapor versi lama→baru,<br/>alasan semver, daftar perubahan,<br/>link release + daftar lampiran"])
 ```
 
@@ -71,7 +75,7 @@ Selesaikan konflik bila ada (jangan `--force`). Pastikan remote `origin` ada:
 ```bash
 git remote -v   # harus https://github.com/swcs-lab/document.git
 ```
-`gh auth status` harus login (dipakai untuk push HTTPS dan `gh release`).
+`gh auth status` harus login (dipakai untuk push HTTPS dan verifikasi release).
 
 ## 3. Audit setelah pull (WAJIB)
 
@@ -84,7 +88,7 @@ git diff --stat "$OLD"..HEAD
   direvisi dari sisi orang lain — tetap jalankan generate ulang + verifikasi
   lokal (3d) supaya yakin repo tetap sehat, lalu langsung ke langkah 4.
 - **Ada commit baru**: catat daftar file yang berubah (`git diff --name-only
-  "$OLD"..HEAD`) lalu audit sesuai jenis file di 3b. Rinciannya:
+  "$OLD"..HEAD`) lalu audit sesuai jenis file di bawah. Rinciannya:
 
 | File/folder yang berubah | Yang dicek | Revisi bila |
 |--------------------------|-------------|--------------|
@@ -92,7 +96,7 @@ git diff --stat "$OLD"..HEAD
 | `engine/`, `data/template-surat/generate.py`, `data/*/generate.py` | baca diff, cek `.agents/rules/do-n-dont.md`, generate + pypdf, preview kop/cover bila menyentuh layout | API/data tidak kompatibel atau melanggar aturan → 3e; catat dampak semver |
 | dokumen non-surat (`data/ad-art/`, dst.) | regenerate, cek jumlah halaman/teks, perbarui katalog `README.md` (bukan surat), pastikan folder benar | katalog/berkas tidak konsisten → 3e |
 | `assets/`, `data/*/config.json` | file yang dirujuk ada & path relatif benar (`../../assets/...`), raster PNG bila SVG baru | rujukan putus → 3e |
-| `AGENTS.md`, `README.md`, `.agents/`, `.github/` | konsistensi aturan/docs dengan isi repo; README tetap katalog non-surat tanpa template-surat | aturan bertentangan → 3e |
+| `AGENTS.md`, `README.md`, `.agents/`, `.github/` | konsistensi aturan/docs dengan isi repo; README tetap katalog (tabel Surat selalu ada, output template-surat tidak dicantumkan) | aturan bertentangan → 3e |
 
 Perintah cepat melihat commit dan file:
 ```bash
@@ -180,8 +184,8 @@ fitur/komponen baru; Patch = perbaikan kecil/edit elemen yang sudah ada).
 
 ## 5. Perbarui katalog README, push branch, lalu tag
 Kalau release ini menambah/mengubah dokumen hasil generate selain surat (AD/ART
-berubah, halaman berubah), perbarui `README.md` (katalog output; output
-template-surat tidak dicantumkan) dan commit dulu.
+berubah, halaman berubah), perbarui `README.md` (katalog output; tabel "Surat"
+selalu ada; output template-surat tidak dicantumkan) dan commit dulu.
 
 ```bash
 git push origin main
@@ -190,82 +194,42 @@ git tag -a "$TAG" -m "$TAG: <ringkasan singkat perubahan>"
 git push origin "$TAG"
 ```
 Jangan menimpa tag yang sudah ada (`git tag -f` dilarang) dan jangan push tag
-sebelum `main` ter-push.
+sebelum `main` ter-push. **Jangan** membuat/mengunggah release atau aset dari
+mesin lokal — itu tugas GitHub Action.
 
-## 6. Kumpulkan artefak rilis (lokal)
-Semua PDF hasil generate ikut dilampirkan **kecuali** output
-`data/template-surat/` (hanya untuk verifikasi, tidak pernah diunggah). Nama
-berkas diberi prefix folder supaya unik: `<nama-dokumen>--<nama-file>.pdf`.
+## 6. GitHub Action membangun lampiran & Release
+Tag `v*.*.*` yang di-push memicu `.github/workflows/update-release.yml`
+(workflow_dispatch dengan input `tag` bisa dipakai untuk menjalankan ulang tag
+yang sudah ada):
 
+1. validasi tag semver ketat `vX.Y.Z`,
+2. install `requirements.txt`, generate `data/template-surat/generate.py` dan
+   semua dokumen lain di `data/*/` sebagai verifikasi,
+3. kumpulkan artefak: semua `data/*/output/*.pdf` **kecuali**
+   `data/template-surat/output/`, dengan nama
+   `<nama-dokumen>--<nama-file>.pdf` (mis. `ad-art--ad-art.pdf`),
+4. susun catatan rilis dari commit sejak tag sebelumnya + daftar lampiran,
+5. buat/perbarui GitHub Release dan unggah artefak (`gh release create` atau
+   `gh release edit` + `gh release upload --clobber`) memakai `GITHUB_TOKEN`
+   otomatis milik Actions.
+
+Semua berkas yang menempel di Release berasal dari runner GitHub, bukan dari
+mesin lokal. Menambah jenis dokumen baru cukup taruh di `data/<nama-dokumen>/`
+dengan `output/` — otomatis ikut terkumpul (kecuali folder bernama
+`template-surat`).
+
+## 7. Verifikasi & laporan
 ```bash
-ART_DIR=$(mktemp -d)
-for dir in data/*/; do
-  name=$(basename "$dir")
-  [ "$name" = "template-surat" ] && continue
-  [ -d "$dir/output" ] || continue
-  for f in "$dir"/output/*.pdf; do
-    [ -f "$f" ] || continue
-    cp "$f" "$ART_DIR/${name}--$(basename "$f")"
-  done
-done
-ls -la "$ART_DIR"
-```
-Pastikan dokumen sudah di-generate ulang (`data/ad-art/generate.py` dst.) agar
-lampiran sesuai commit terbaru. Untuk menambah jenis dokumen baru, cukup taruh
-di `data/<nama-dokumen>/` dengan `output/` — otomatis ikut terkumpul (kecuali
-folder bernama `template-surat`).
-
-## 7. Buat GitHub Release dengan `gh`
-Catatan rilis dari commit sejak tag sebelumnya:
-
-```bash
-RELEASE_NOTES=$(mktemp)
-PREV=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || echo "")
-{
-  echo "## Perubahan"
-  echo
-  if [ -n "$PREV" ]; then
-    git log --no-merges --pretty=format:"- %s (%h)" "$PREV..$TAG"
-  else
-    git log --no-merges --pretty=format:"- %s (%h)" "$TAG"
-  fi
-  echo
-} > "$RELEASE_NOTES"
-```
-
-Buat release (kalau release untuk tag itu sudah ada → edit + unggah ulang aset):
-
-```bash
-# kompatibel bash 3 (macOS)
-FILES=()
-for f in "$ART_DIR"/*.pdf; do
-  [ -f "$f" ] && FILES+=("$f")
-done
-
-if gh release view "$TAG" >/dev/null 2>&1; then
-  gh release edit "$TAG" --title "$TAG" --notes-file "$RELEASE_NOTES"
-  if [ ${#FILES[@]} -gt 0 ]; then
-    gh release upload "$TAG" "${FILES[@]}" --clobber
-  fi
-elif [ ${#FILES[@]} -gt 0 ]; then
-  gh release create "$TAG" "${FILES[@]}" \
-    --title "$TAG" --notes-file "$RELEASE_NOTES" --verify-tag
-else
-  gh release create "$TAG" \
-    --title "$TAG" --notes-file "$RELEASE_NOTES" --verify-tag
-fi
-rm -rf "$ART_DIR" "$RELEASE_NOTES"
-```
-
-## 8. Verifikasi & laporan
-```bash
+gh run list --workflow=update-release --limit 1
 gh release view "$TAG"
+gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) \(.uploadedAt)"'   # uploadedAt baru = dari Action
 ```
-Kalau gagal: tampilkan error, perbaiki, lalu buat tag patch baru — jangan
-menghapus/memindahkan tag yang sudah ter-push.
+Kalau gagal: tampilkan log (`gh run view <id> --log-failed`), perbaiki di commit
+baru, lalu buat tag patch berikutnya — jangan menghapus/memindahkan tag yang
+sudah ter-push dan jangan beralih mengunggah aset dari lokal.
 
 Laporan ke user harus memuat: versi lama → versi baru, alasan pemilihan level
 semver (major/minor/patch) berdasarkan commit, daftar perubahan ringkas
 (termasuk perubahan yang masuk dari pull dan revisi yang dilakukan), tag yang
-dibuat, link release GitHub, dan daftar berkas yang dilampirkan.
-Sebutkan juga bila ada langkah yang dilewati/gagal.
+dibuat, link release GitHub, daftar berkas yang dilampirkan, dan ringkasan run
+Actions (id/status).

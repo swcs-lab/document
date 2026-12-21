@@ -53,9 +53,11 @@ Pelanggaran aturan di bawah = perubahan belum selesai.
 - Commit memakai Conventional Commits: `feat|fix|docs|refactor|chore`
   (`!(scope)` bila breaking), contoh `feat(template-surat): nomor otomatis`.
 - Setelah sesi selesai: commit perubahan (lihat `.agents/workflows/commit-on-finish.md`).
-- Rilis dilakukan lewat `.agents/workflows/update-release.md`: lokal via `gh`
-  CLI (tag semver `vX.Y.Z` di-push, lalu `gh release create` dengan lampiran
-  PDF kecuali output template-surat). Tidak memakai GitHub Action / secret.
+- Rilis dilakukan lewat `.agents/workflows/update-release.md`: lokal hanya
+  commit/pull/audit/tag semver `vX.Y.Z` + push tag; GitHub Action
+  `.github/workflows/update-release.yml` (dipicu tag, `GITHUB_TOKEN` otomatis)
+  yang generate dokumen dan membuat GitHub Release + lampiran PDF (kecuali
+  output template-surat).
 
 ## DON'T (jangan)
 - Jangan taruh logika umum (kop, margin, style, build, merge, tanggal, slug,
@@ -78,4 +80,6 @@ Pelanggaran aturan di bawah = perubahan belum selesai.
 - Jangan mengarang nama orang, tanggal penetapan, nomor dokumen, alamat, atau
   kontak; gunakan placeholder/field kosong yang jelas.
 - Jangan push paksa (`--force`) atau menimpa tag yang sudah ada saat rilis.
+- Jangan membuat/mengunggah GitHub Release atau asetnya dari mesin lokal —
+  lampiran release harus berasal dari runner GitHub Action.
 - Jangan menandai rilis kalau belum ada perubahan terverifikasi.

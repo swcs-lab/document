@@ -40,20 +40,30 @@ README.md                   # katalog output dokumen (judul "SWCS Document"), se
 requirements.txt            # reportlab, pypdf
 ```
 
-Tidak ada `.github/` (tanpa GitHub Actions); lihat bagian "Status repo & git".
+`.github/workflows/update-release.yml` adalah satu-satunya workflow Actions;
+lihat bagian "Status repo & git".
 
 ## Status repo & git
 
 - Remote: `origin` = `https://github.com/swcs-lab/document.git`, branch `main`.
-- Push/pull memakai login `gh auth` user (HTTPS); tidak ada `GITHUB_TOKEN`/secret.
-- Belum ada tag rilis: rilis pertama sesuai semver = `v0.1.0` (lihat
-  `.agents/workflows/update-release.md`).
+- Push/pull/tag lokal memakai login `gh auth` user (HTTPS).
+- GitHub Action `.github/workflows/update-release.yml` dipicu tag `v*.*.*`
+  (atau `workflow_dispatch` dengan input `tag`): generate semua dokumen di
+  runner, kumpulkan `data/*/output/*.pdf` kecuali `data/template-surat/output/`
+  dengan prefix `<nama-dokumen>--`, susun catatan rilis, lalu
+  `gh release create/edit` + upload `--clobber`. `GITHUB_TOKEN` di Actions
+  **otomatis** dari GitHub (bukan secret manual; cukup `permissions:
+  contents: write`). Aset/lampiran release selalu berasal dari runner, bukan
+  dari mesin lokal.
+- Tag rilis yang ada: `v0.1.0` (rilis pertama). Rilis berikutnya sesuai semver
+  (lihat `.agents/workflows/update-release.md`).
 - `.gitignore`: `.venv/`, `__pycache__/`, `*.py[cod]`, `data/*/output/`,
   `preview/`, `.DS_Store`. Yang TIDAK di-ignore: `assets/`, `data/database.json`,
   `data/*/config.json`, `data/*/*.json`, `data/*/generate.py`.
 - Commit di akhir sesi mengikuti `.agents/workflows/commit-on-finish.md`
-  (tidak push). Pull + push + tag + release hanya lewat
-  `.agents/workflows/update-release.md`.
+  (tidak push). Pull + push + tag hanya lewat
+  `.agents/workflows/update-release.md`; lampiran + Release dibuat oleh Action
+  setelah tag di-push (lokal hanya verifikasi `gh run list` / `gh release view`).
 
 ## Checklist anti-lupa (cek sebelum menutup pekerjaan)
 
@@ -82,8 +92,9 @@ Tidak ada `.github/` (tanpa GitHub Actions); lihat bagian "Status repo & git".
 - [ ] Verifikasi dijalankan: generate semua template, cek halaman/teks pypdf,
       render preview (`qlmanage -t`) bila kop/cover/layout/aset berubah.
 - [ ] Commit Conventional Commits dengan body daftar perubahan; working tree
-      bersih (lihat commit-on-finish). Push/tag/release hanya saat diminta lewat
-      update-release (termasuk audit setelah pull).
+      bersih (lihat commit-on-finish). Push/tag hanya saat diminta lewat
+      update-release (termasuk audit setelah pull); Release + lampiran dibuat
+      GitHub Action setelah tag di-push (jangan unggah aset dari lokal).
 
 ## Menjalankan
 
@@ -198,7 +209,7 @@ Shell di mesin ini membungkus `find` (rtk) dan menolak `-not`/`-exec`; pakai
    halaman, berkas), atau lengkapi tabel "Surat" bila dokumennya surat dari
    folder surat konkret (output `template-surat` tidak dicantumkan).
 4. Ikuti `.agents/rules/do-n-dont.md`; aset gambar ke `assets/`; output di
-   `output/` (git-ignored). Artefak rilis otomatis mengambil
+   `output/` (git-ignored). Artefak rilis otomatis diambil GitHub Action dari
    `data/*/output/*.pdf` kecuali `template-surat`.
 5. Jangan mengubah `engine/` kecuali memang perlu untuk semua dokumen; kalau
    perlu API baru di engine, update `engine/__init__.py` dan dokumen ini.
@@ -313,21 +324,21 @@ Template (`data/ad-art/generate.py`):
 
 - `.agents/rules/do-n-dont.md` — aturan DO & DON'T membuat surat/dokumen
   (wajib dibaca sebelum mengubah engine, template, data, atau aset).
-- `.agents/workflows/update-release.md` — alur rilis **lokal via `gh` CLI**
-  (tanpa GitHub Action / `GITHUB_TOKEN` / secret; pakai login `gh auth` user):
-  trigger "update release" / "silahkan di release" / "save surat" -> commit ->
-  pull --rebase -> **audit perubahan yang masuk: cek ulang penomoran
-  (database.json: duplikat nomor/id/urut), generate + verifikasi ulang, revisi +
-  commit fix bila bentrok** -> analisa semver (major/minor/patch dari
-  Conventional Commits; panduan visual `assets/semantic-version.webp`) ->
-  perbarui README katalog ->
-  push `main` -> tag `vX.Y.Z` + push tag -> kumpulkan artefak PDF ->
-  `gh release create` (atau edit + upload --clobber).
+- `.agents/workflows/update-release.md` — alur rilis: trigger "update release" /
+  "silahkan di release" / "save surat" -> commit -> pull --rebase -> **audit
+  perubahan yang masuk: cek ulang penomoran (database.json: duplikat nomor/id/
+  urut), generate + verifikasi ulang, revisi + commit fix bila bentrok** ->
+  analisa semver (major/minor/patch dari Conventional Commits; panduan visual
+  `assets/semantic-version.webp`) -> perbarui README katalog -> push `main` ->
+  tag `vX.Y.Z` + push tag -> **GitHub Action
+  `.github/workflows/update-release.yml`** yang generate dokumen di runner dan
+  membuat/perbarui GitHub Release + lampiran PDF -> verifikasi via `gh run`/
+  `gh release view`.
 - `.agents/workflows/commit-on-finish.md` — commit otomatis menjelang sesi
   selesai (Conventional Commits + daftar perubahan di body); tidak push.
 - Aset rilis = semua `data/*/output/*.pdf` kecuali `data/template-surat/output/`
-  (diberi prefix `<nama-dokumen>--`). Tidak ada workflow GitHub Actions di repo
-  ini; `.github/` sengaja tidak ada.
+  (diberi prefix `<nama-dokumen>--`), dibangun & diunggah oleh Action — **jangan
+  buat/unggah release dari mesin lokal**.
 
 Alur kerja normal: ikuti `commit-on-finish.md` di akhir sesi; bila user minta
 rilis, lanjut ke `update-release.md`.
@@ -338,10 +349,12 @@ kurung `()`, titik dua, atau karakter khusus WAJIB dibungkus tanda kutip, mis.
 tidak, parser Mermaid gagal (error `got 'PS'`). Edit diagram lalu cek ulang
 sintaksnya.
 
-Aturan rilis penting (ringkas): tanpa GitHub Actions; `data/template-surat/output/`
-TIDAK pernah masuk README maupun lampiran release; audit setelah pull wajib
-(cek penomoran `database.json` + revisi bila bentrok) sebelum tag; README
-diperbarui sebelum push rilis.
+Aturan rilis penting (ringkas): lampiran & Release dibuat GitHub Action
+(`.github/workflows/update-release.yml`, `GITHUB_TOKEN` otomatis) setelah tag
+di-push — jangan upload dari lokal; `data/template-surat/output/` TIDAK pernah
+masuk README maupun lampiran release; audit setelah pull wajib (cek penomoran
+`database.json` + revisi bila bentrok) sebelum tag; README diperbarui sebelum
+push rilis.
 
 ## Verifikasi (tidak ada file test otomatis)
 
